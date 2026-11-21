@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Drupal\Component\Utility\DeprecationHelper;
+use Drupal\file\Upload\ManagedFileElementHelper;
 use Drupal\Core\File\Exception\FileException;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\Form\FormStateInterface;
@@ -198,7 +200,7 @@ function knowles_form_system_theme_settings_alter(array &$form, FormStateInterfa
  */
 function knowles_theme_settings_validate(array &$form, FormStateInterface $form_state): void {
   if (\Drupal::moduleHandler()->moduleExists('file')) {
-    $file = _file_save_upload_from_form($form['knowles_logo']['logo_light_upload'], $form_state, 0);
+    $file = DeprecationHelper::backwardsCompatibleCall(\Drupal::VERSION, '11.5.0', fn() => \Drupal::service(ManagedFileElementHelper::class)->saveFileUploads($form['knowles_logo']['logo_light_upload'], $form_state, 0), fn() => _file_save_upload_from_form($form['knowles_logo']['logo_light_upload'], $form_state, 0));
     if ($file) {
       $form_state->setValue('logo_light_upload', $file);
     }

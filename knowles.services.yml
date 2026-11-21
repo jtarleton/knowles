@@ -1,0 +1,5 @@
+
+services:
+  Drupal\knowles\Hook\KnowlesHooks:
+    class: Drupal\knowles\Hook\KnowlesHooks
+    autowire: true
