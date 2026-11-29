@@ -305,8 +305,8 @@ body {
   /* Print the address of links in running text. */
   .pico :is(.text-content, .node__content) a[href^="http"]::after {
     content: " (" attr(href) ")";
-    font-size: 0.85em;
     word-break: break-all;
+    font-size: 0.85em;
   }
 
   .pico :is(pre, blockquote, figure, img, table) {

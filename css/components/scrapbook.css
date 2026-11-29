@@ -165,7 +165,7 @@
 }
 
 /* Folders in three leather dyes of .card--book, by position: hunter,
-   oxblood and navy bookcloth. */
+   oxblood and navy book cloth. */
 .pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 1),
 .pico .sbk-grid[data-sbk-presentation="archival"] > :nth-child(3n + 1) {
   --sbk-arch-backing: var(--kn-grain-leather) repeat, linear-gradient(160deg, #4f6857, var(--kn-hunter) 55%, #1f2c23);

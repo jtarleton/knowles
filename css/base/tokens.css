@@ -52,7 +52,7 @@
   --kn-oxblood-deep: #4a2224;
   --kn-oxblood-ink: #6e1f23; /* oxblood readable on parchment */
   --kn-oxblood-light: #d98a86; /* oxblood readable on espresso */
-  --kn-navy: #2b3a4c; /* bookcloth navy / iron-gall ink */
+  --kn-navy: #2b3a4c; /* book cloth navy / iron-gall ink */
   --kn-navy-deep: #1c2735;
   --kn-navy-light: #9fb3cc; /* navy readable on espresso (8.2:1) */
 
@@ -183,7 +183,6 @@
   --kn-chrome-shade: #1a1512;
   --kn-chrome-footer-bg: var(--kn-grain-leather), linear-gradient(180deg, #16120f, #110e0c);
   --kn-chrome-footer-shadow: 0 1px 0 color-mix(in sRGB, var(--kn-brass) 35%, transparent) inset;
-
   --kn-logo-dark: block;
   --kn-logo-light: none;
 
@@ -310,8 +309,8 @@
     --kn-chrome-shade: #f1e9d7;
     --kn-chrome-footer-bg: var(--kn-grain-paper), linear-gradient(180deg, #f4efe3, #ece3cf);
     --kn-chrome-footer-shadow: 0 1px 0 rgb(255, 255, 255, 0.5) inset;
-  --kn-logo-dark: none;
-  --kn-logo-light: block;
+    --kn-logo-dark: none;
+    --kn-logo-light: block;
 
     color-scheme: light;
   }

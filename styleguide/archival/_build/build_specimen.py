@@ -73,7 +73,7 @@ PROJECTS = [
         composition="plate",
         placeholder="Screenshot needed: the Knowles style guide, dark scheme",
         media_caption="Style guide, dark scheme. Placeholder.",
-        body="<p>A warm, old-world blog theme on Pico CSS 2, with dark-wood and parchment colour schemes or the visitor's OS setting, brass accents, and Fraunces and Lora type. Colours, fonts, logo, search and footer are theme settings.</p>",
+        body="<p>A warm, old-world blog theme on Pico CSS 2, with dark-wood and parchment color schemes or the visitor's OS setting, brass accents, and Fraunces and Lora type. Colors, fonts, logo, search and footer are theme settings.</p>",
         meta=[("Released", "1.0.0, 10 Oct 2026"), ("Role", "Author and maintainer"), ("Built with", "Pico CSS 2.1.1, Fraunces, Lora")],
         badges=["Drupal", "Theming", "Pico CSS"],
     ),

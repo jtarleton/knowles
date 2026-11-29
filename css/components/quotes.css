@@ -86,8 +86,8 @@
   padding: 1.75rem 1rem;
   text-align: center;
   border: 0;
-  border-radius: 0;
   border-bottom: 1px solid var(--kn-rule-strong);
+  border-radius: 0;
   /* The top rule is two hairlines with a gap for the quote mark, so it
      needs no knock-out color and works on a card as well as the page. */
   background:
@@ -157,7 +157,7 @@
 .pico .callout--warning .callout__title::before {
   content: "✠";
 }
-/* Info: navy bookcloth, an ink-blue reference mark. */
+/* Info: navy book cloth, an ink-blue reference mark. */
 .pico .callout--info {
   --kn-callout-ink: var(--kn-info);
   --kn-callout-label: var(--kn-info);

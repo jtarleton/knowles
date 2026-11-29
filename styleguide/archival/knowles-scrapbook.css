@@ -66,9 +66,9 @@
   font-style: normal;
 }
 .pico .sbk-card pre {
+  overflow-x: auto;
   margin-top: 0.85rem;
   font-size: 0.8125rem;
-  overflow-x: auto;
 }
 
 /* -------------------------------------------------------------------------
@@ -103,8 +103,8 @@
   align-items: center;
   margin: 0;
   color: var(--kn-text);
-  font-size: 0.95rem;
   font-family: var(--kn-font-display);
+  font-size: 0.95rem;
   font-weight: 600;
   font-variation-settings: var(--kn-fraunces-text);
 }
@@ -152,7 +152,7 @@
   --sbk-arch-backing: var(--kn-hunter);
 }
 
-/* Pico colours links, headings and code from root-resolved variables;
+/* Pico colors links, headings and code from root-resolved variables;
    point them at paper values inside archival cards. */
 .pico [data-sbk-presentation="archival"] .sbk-card {
   --pico-color: var(--kn-lampblack);
@@ -184,15 +184,20 @@
 }
 
 .pico [data-sbk-presentation="archival"] .sbk-card__title {
-  font-weight: 600;
   letter-spacing: -0.01em;
-  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 72;
+  font-weight: 600;
+  font-variation-settings:
+    "SOFT" 30,
+    "WONK" 0,
+    "opsz" 72;
 }
 
 /* Field notes: the theme's "hand-inked" Fraunces, never a script face. */
 .pico [data-sbk-presentation="archival"] .sbk-detail__note {
   font-style: italic;
-  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
 }
 
 .pico [data-sbk-presentation="archival"] .sbk-card__meta dd {
@@ -233,9 +238,9 @@
    folder edges, never under text. */
 .pico [data-sbk-presentation="archival"] [data-sbk-accent~="map"] .sbk-card__frame::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 380' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='600' height='380' fill='%23c9b285'/%3E%3Cg fill='none' stroke='%23a88e62' stroke-width='.8' opacity='.7'%3E%3Cpath d='M0 76h600M0 152h600M0 228h600M0 304h600M120 0v380M240 0v380M360 0v380M480 0v380'/%3E%3C/g%3E%3Cpath d='M40 330c30-40 20-90 60-120s90-10 110-60 60-70 110-60 70 40 120 30 80-50 130-40v280H40z' fill='%23b39a6b' stroke='%235a4a36' stroke-width='2'/%3E%3Cpath d='M300 260c20-10 40-30 70-25s50 20 80 10' fill='none' stroke='%233a4f41' stroke-width='2.5'/%3E%3Cg transform='translate(510 80)' stroke='%235c2c2e' fill='%235c2c2e'%3E%3Ccircle r='34' fill='none' stroke-width='1.2'/%3E%3Ccircle r='28' fill='none' stroke-width='.6'/%3E%3Cpath d='M0-40L6 0 0 40-6 0z' fill-opacity='.85'/%3E%3Cpath d='M-40 0L0 6 40 0 0-6z' fill-opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  background-repeat: no-repeat;
 }
 
 /* NEW asset: an oxblood wax seal with a brass ring and a plain lozenge.
@@ -254,11 +259,14 @@
   border-bottom: 4px double var(--kn-rule-strong);
 }
 .pico [data-sbk-presentation="archival"] .sbk-collection__title {
+  letter-spacing: -0.015em;
   font-size: clamp(2rem, 1.4rem + 2.5vw, 3rem);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.015em;
-  font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 144;
+  font-variation-settings:
+    "SOFT" 0,
+    "WONK" 0,
+    "opsz" 144;
 }
 .pico [data-sbk-presentation="archival"] .sbk-collection__dateline {
   letter-spacing: 0.14em;

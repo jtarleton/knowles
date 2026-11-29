@@ -64,7 +64,7 @@ quick scanning.
    invented place names, and the theme does not ship it. Archival uses a new
    map fragment with no names.
 6. **Pico specificity.** Pico element rules (`.pico label:not(.option)`
-   0,2,1; `.pico dt/dd/p`; `.pico :is(h1..h6)` colours) beat Scrapbook's
+   0,2,1; `.pico dt/dd/p`; `.pico :is(h1..h6)` colors) beat Scrapbook's
    zero-specificity rules. The Knowles skin has to redeclare the `--kn-*`
    and `--pico-*` variables on Archival cards and restyle the switch label at
    0,3,0. See `knowles-scrapbook.css` §2 to §4.
@@ -204,7 +204,7 @@ Generic (Scrapbook, neutral fallbacks):
 | `--sbk-arch-tilt`, `-shift-x`, `-shift-y` | set by position | unchanged |
 | `--sbk-presentation-*` (border, bg, color, active-bg, active-color, focus, radius, legend-color) | greys | `--kn-rule-strong`, `--kn-surface-sunken`, `--kn-accent`, `--kn-accent-on` |
 
-## 7. Behaviour
+## 7. Behavior
 
 **Desktop (2-column grid, collection 50rem or wider):** the contact sheet
 spans both columns. Plates and dossiers alternate in position order. Cards
@@ -223,7 +223,7 @@ Chrome allows.
 focus-within), and only under `prefers-reduced-motion: no-preference`. The
 Default hover lift is already gated in Scrapbook.
 
-**Forced colours:** folders and corners are hidden, and sheets get a 1px
+**Forced colors:** folders and corners are hidden, and sheets get a 1px
 `CanvasText` border.
 
 **Print (both modes):** the switch is hidden, cards avoid page breaks, and
@@ -286,6 +286,6 @@ text prints near-white.
 - Focus is visible on every link and switch option, with at least 3:1 on its
   surface.
 - Text on paper is at least 4.5:1, using the measured pairs in §2.
-- Reduced motion: no transform transitions. Forced colours: sheets outlined.
+- Reduced motion: no transform transitions. Forced colors: sheets outlined.
 - Print preview is legible in both page schemes.
 - The specimen's integrity line reads "Same text, same links".

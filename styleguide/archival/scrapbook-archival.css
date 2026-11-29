@@ -40,8 +40,8 @@
    screen reader meets) and is moved above it visually. It is plain text,
    so focus order is unaffected. */
 :where(.sbk-card__kicker) {
-  order: -1;
   flex-basis: 100%;
+  order: -1;
   margin: 0;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -237,15 +237,15 @@
   --sbk-arch-shift-y: 0.55rem;
   --sbk-arch-p: var(--sbk-arch-pad, 1.25rem);
 
-  container: sbk-card / inline-size;
-  align-self: start;
   overflow: visible;
+  align-self: start;
   height: auto;
   color: var(--sbk-arch-ink, #1f1d1b);
   border: 0;
   border-radius: 0;
   background: none;
   box-shadow: none;
+  container: sbk-card / inline-size;
   rotate: 0deg;
 }
 
@@ -288,7 +288,9 @@
   inset: 0;
   pointer-events: none;
   border: 1px solid var(--sbk-arch-edge, #d6d0c4);
-  background: var(--sbk-arch-texture, none) repeat, var(--sbk-arch-paper, #fbfaf7);
+  background:
+    var(--sbk-arch-texture, none) repeat,
+    var(--sbk-arch-paper, #fbfaf7);
   box-shadow: var(--sbk-arch-shadow, 0 1px 1px rgb(0, 0, 0, 0.12), 0 12px 24px -14px rgb(0, 0, 0, 0.45));
 }
 
@@ -331,7 +333,7 @@
   flex: 0 0 1.5rem;
   height: 1px;
   content: "";
-  background: currentcolor;
+  background: currentColor;
 }
 
 :where([data-sbk-presentation="archival"] .sbk-card__title) {
@@ -360,8 +362,8 @@
 }
 
 :where([data-sbk-presentation="archival"] .sbk-card__details) {
-  align-items: start;
   grid-area: details;
+  align-items: start;
 }
 
 :where([data-sbk-presentation="archival"] .sbk-card__meta) {
@@ -416,13 +418,13 @@
 :where([data-sbk-presentation="archival"] .sbk-card__media) {
   position: relative;
   overflow: visible;
+  grid-area: media;
+  align-self: start;
   padding: var(--sbk-arch-mat, 0.85rem);
   border: 1px solid var(--sbk-arch-edge, #d6d0c4);
   background: var(--sbk-arch-mount, #f1eee7);
-  align-self: start;
-  grid-area: media;
-  aspect-ratio: auto;
   box-shadow: var(--sbk-arch-mount-shadow, inset 0 0 0 4px rgb(255, 255, 255, 0.5));
+  aspect-ratio: auto;
 }
 
 :where([data-sbk-presentation="archival"] .sbk-card__media) :where(div, figure, picture) {
@@ -433,9 +435,9 @@
   display: block;
   width: 100%;
   height: auto;
+  object-fit: cover;
   border: 1px solid var(--sbk-arch-rule-strong, #8f8676);
   aspect-ratio: var(--sbk-card-media-aspect-ratio, 5 / 3);
-  object-fit: cover;
 }
 
 /* Photo corners. Decorative pseudo-elements: no text, no pointer events. */
@@ -523,8 +525,8 @@
    grid items without positioning). */
 :where([data-sbk-presentation="archival"] [data-sbk-composition="plate"] .sbk-card__frame)::after {
   position: static;
-  margin: 0.4rem var(--sbk-arch-label-inset, 0.75rem) 0;
   grid-area: head-start / 1 / foot-end / -1;
+  margin: 0.4rem var(--sbk-arch-label-inset, 0.75rem) 0;
 }
 
 :where([data-sbk-presentation="archival"] [data-sbk-composition="plate"]) :where(.sbk-card__header, .sbk-card__body, .sbk-card__details, .sbk-card__meta, .sbk-card__footer) {
@@ -568,7 +570,9 @@
   content: "";
   inset: calc(var(--sbk-arch-tab-height, 0.8rem) * -1) 0 0;
   pointer-events: none;
-  background: var(--sbk-arch-backing-texture, none) center / cover, var(--sbk-arch-backing, #d9d2c3);
+  background:
+    var(--sbk-arch-backing-texture, none) center / cover,
+    var(--sbk-arch-backing, #d9d2c3);
   box-shadow: var(--sbk-arch-shadow, 0 1px 1px rgb(0, 0, 0, 0.12), 0 12px 24px -14px rgb(0, 0, 0, 0.45));
   translate: var(--sbk-arch-shift-x) var(--sbk-arch-shift-y);
   rotate: var(--sbk-arch-tilt);
@@ -578,9 +582,9 @@
 :where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__meta) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   padding: 0.25rem 0.75rem 0.5rem;
+  column-gap: 1rem;
   border: 1px dashed var(--sbk-arch-rule-strong, #8f8676);
   background: var(--sbk-arch-stub, rgb(0, 0, 0, 0.03));
-  column-gap: 1rem;
 }
 
 :where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__meta-item:first-child) {
@@ -597,7 +601,9 @@
 }
 
 :where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__frame)::after {
-  background: var(--sbk-arch-texture, none) repeat, var(--sbk-arch-paper-deep, #f1eee7);
+  background:
+    var(--sbk-arch-texture, none) repeat,
+    var(--sbk-arch-paper-deep, #f1eee7);
 }
 
 :where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__details) {
@@ -612,8 +618,8 @@
 /* Wide card: dossier puts the ticket stub in a side column. */
 @container sbk-card (min-width: 34rem) {
   :where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__frame) {
-    grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
     grid-template-areas: "head meta" "body meta" "details meta" "media meta" "foot foot";
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
   }
 
   :where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__meta) {
@@ -628,8 +634,8 @@
 /* Wide card: contact sheet sets the details beside the primary print. */
 @container sbk-card (min-width: 40rem) {
   :where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__frame) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     grid-template-areas: "media details" "head head" "body meta" "foot meta";
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 
   :where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__details) {
@@ -697,9 +703,9 @@
   /* Print the destination after each card link. */
   :where(.sbk-card__link[href^="http"])::after {
     content: " (" attr(href) ")";
+    white-space: normal;
     font-weight: 400;
     overflow-wrap: anywhere;
-    white-space: normal;
   }
 
   :where(.sbk-card__link) {

@@ -105,7 +105,7 @@
           <tr><td>Type: Fraunces (opsz, SOFT, WONK) for display, Lora for body; <code>--kn-fraunces-text</code> and <code>-display</code></td><td>tokens.css, knowles.libraries.yml</td><td>Titles in Fraunces text axes. Labels in Fraunces small caps, like <code>.card__kicker</code> and the <code>.frame--map</code> caption.</td></tr>
           <tr><td>"Hand-inked" voice: Fraunces italic with SOFT 100 and WONK 1</td><td>cards.css (<code>.card--note</code> title), media.css (polaroid caption)</td><td>Field notes use it. No script font is added.</td></tr>
           <tr><td>Shape: <code>--kn-radius</code> 3px ("bookbinding, not bubbles"), 1px hairlines, brass rules at 38%</td><td>tokens.css</td><td>Sheets are square-cornered. Rules are brass-ink hairlines.</td></tr>
-          <tr><td>Surfaces: desk blotter <code>article/.card</code>, leather <code>.card--book</code>, parchment <code>.card--note</code> with dog-ear and pin</td><td>cards.css</td><td>The Default bridge reuses the blotter. Dossiers borrow note paper and book dyes. The dog-ear is not reused because it paints the page colour into the cut and breaks on folders.</td></tr>
+          <tr><td>Surfaces: desk blotter <code>article/.card</code>, leather <code>.card--book</code>, parchment <code>.card--note</code> with dog-ear and pin</td><td>cards.css</td><td>The Default bridge reuses the blotter. Dossiers borrow note paper and book dyes. The dog-ear is not reused because it paints the page color into the cut and breaks on folders.</td></tr>
           <tr><td>Mounts: <code>.frame--map</code> double hairline and foxing, <code>.frame--cornered</code> brass corners, <code>.frame--polaroid</code> at -1.25deg</td><td>media.css</td><td>The plate mount reuses the map-mount recipe and the brass corners. The polaroid shows a precedent for tilt, but Archival only tilts backings.</td></tr>
           <tr><td>Grain tiles: <code>--kn-grain-paper</code>, <code>--kn-grain-leather</code></td><td>tokens.css</td><td>Paper grain on sheets, leather grain on folders. Pico sets <code>background-repeat: no-repeat</code> on everything, so every layer states <code>repeat</code>.</td></tr>
           <tr><td>Motion: <code>--kn-duration</code> 180ms; <code>.card--linked</code> lifts 2px</td><td>cards.css</td><td><strong>Gap:</strong> the lift is not gated by <code>prefers-reduced-motion</code>. Archival animates shadow only, and only under <code>no-preference</code>.</td></tr>
@@ -220,7 +220,7 @@
       <figure>{{NARROW_LH}}<figcaption class="sg-note">Dossier: stub above the text, no tilt.</figcaption></figure>
       <figure>{{NARROW_KN}}<figcaption class="sg-note">Plate: label strip at full width.</figcaption></figure>
     </div>
-    <p class="sg-note" style="margin-top:1.5rem">Also covered: reduced motion (only the shadow animates, and only under <code>no-preference</code>), forced colours (folders and corners removed, sheets outlined in <code>CanvasText</code>), and focus (2px brass-ink, never clipped, because Archival cards are <code>overflow: visible</code> and media clips only inside the mat).</p>
+    <p class="sg-note" style="margin-top:1.5rem">Also covered: reduced motion (only the shadow animates, and only under <code>no-preference</code>), forced colors (folders and corners removed, sheets outlined in <code>CanvasText</code>), and focus (2px brass-ink, never clipped, because Archival cards are <code>overflow: visible</code> and media clips only inside the mat).</p>
   </section>
 
   <section aria-labelledby="s7">
@@ -236,7 +236,7 @@
           <tr><td>Neutral fallbacks: off-white paper, grey ink, inherited fonts, no images</td><td>Parchment, lampblack, brass-ink, grain, Fraunces/Lora mapping</td></tr>
           <tr><td>Seal and map <em>placement</em> (<code>--sbk-arch-seal-image</code>, <code>--sbk-arch-backing-texture</code>, default <code>none</code>)</td><td>Seal and map <em>artwork</em>; knowles_jt may swap in its J monogram</td></tr>
           <tr><td><code>scrapbook:collection</code> with the switch (radios, label, about 1KB of JS, localStorage)</td><td>Switch skin: brass ring, Fraunces label, Pico radio reset</td></tr>
-          <tr><td>Reduced motion, forced colours, print structure, link URLs in print</td><td>Print token reset for the whole theme</td></tr>
+          <tr><td>Reduced motion, forced colors, print structure, link URLs in print</td><td>Print token reset for the whole theme</td></tr>
           <tr><td>Never names a theme, font or image</td><td>Loads only where a card renders (<code>libraries-extend</code>), so it doesn't depend on Scrapbook</td></tr>
         </tbody>
       </table>
@@ -270,7 +270,7 @@
 </main>
 </div>
 <script>
-  // Proposed scrapbook:collection behaviour. Without JS the switch stays
+  // Proposed scrapbook:collection behavior. Without JS the switch stays
   // hidden and the page is Default.
   document.querySelectorAll('.sbk-collection').forEach(function (c) {
     var sw = c.querySelector('.sbk-presentation');
