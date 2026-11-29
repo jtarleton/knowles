@@ -71,3 +71,29 @@ search-modal:
     - core/drupal
     - core/once
     - knowles/global
+
+# Knowles skin for the Scrapbook module's card and grid. Not attached by the
+# theme: knowles.info.yml extends Scrapbook's card library with it, so it
+# loads only where a Scrapbook card renders, and only if Scrapbook is there.
+scrapbook:
+  version: VERSION
+  css:
+    theme:
+      css/components/scrapbook.css: {}
+  dependencies:
+    - knowles/global
+
+# "Default / Archival" switch for Scrapbook collections. Attach it, along
+# with scrapbook/archival, where an element carries data-knowles-presentation.
+# See js/presentation-switch.js.
+presentation-switch:
+  version: VERSION
+  css:
+    theme:
+      css/components/presentation-switch.css: {}
+  js:
+    js/presentation-switch.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - knowles/global

@@ -145,6 +145,38 @@ effect when they are not installed.
 - [Magic Login](https://www.drupal.org/project/magic_login) and
   [OpenID Connect](https://www.drupal.org/project/openid_connect): login
   form styling.
+- [Scrapbook](https://www.drupal.org/project/scrapbook): Knowles colors and
+  type for the card and grid in both Scrapbook variants. In Archival the
+  paper always uses the parchment scheme, with brass ink, Fraunces labels,
+  leather folders in the hunter, oxblood and tobacco dyes, and brass photo
+  corners. Knowles also supplies the artwork for Scrapbook's `map` and
+  `seal` accents: a map fragment with no place names and a plain wax seal
+  with no letters. The styles load only where a Scrapbook card renders
+  (`libraries-extend` in `knowles.info.yml`).
+
+### Default / Archival switch
+
+The `knowles/presentation-switch` library lets visitors switch a Scrapbook
+collection between Default and Archival. Put `data-knowles-presentation` on
+an element that holds the grids, and attach the library:
+
+```twig
+{{ attach_library('knowles/presentation-switch') }}
+<section data-knowles-presentation aria-labelledby="work-title">
+  <h2 id="work-title">Selected work</h2>
+  <div data-knowles-presentation-control></div>
+  {{ grid }}
+</section>
+```
+
+The script adds a "Presentation" radio group with "Default" and "Archival"
+inside `[data-knowles-presentation-control]`, or at the start of the
+element if there is none. Without JavaScript no control is shown and the
+collection stays in the presentation it was rendered in. The switch starts
+on whatever is on screen: Default, unless the grid was rendered with the
+archival variant. Choosing an option only sets `data-sbk-presentation`, so
+nothing is re-rendered and content, order, links and focus are kept. The
+choice is not stored; it lasts for the page view.
 
 
 ## Third-party assets

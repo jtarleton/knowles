@@ -1,0 +1,109 @@
+/**
+ * @file
+ * The Default / Archival switch built by js/presentation-switch.js.
+ *
+ * Two native radios in a fieldset, drawn as one brass-ringed segmented
+ * control. The radios stay in the accessibility tree and in keyboard order
+ * (Tab to the group, arrow keys to choose); only their drawing is hidden.
+ */
+
+/* Doubled class: 0,3,1 beats the fieldset nameplate in forms.css. */
+.pico fieldset.kn-presentation.kn-presentation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 0.5rem 0.9rem;
+}
+
+.pico .kn-presentation.kn-presentation > legend.kn-presentation__legend {
+  float: inline-start;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.14em;
+  color: var(--kn-text-muted);
+  border: 0;
+  background: none;
+  font-family: var(--kn-font-display);
+  font-size: 0.95rem;
+  font-variant-caps: all-small-caps;
+}
+
+.pico .kn-presentation__options {
+  display: inline-flex;
+  padding: 0.1875rem;
+  border: 1px solid var(--kn-rule-strong);
+  border-radius: var(--kn-radius-lg);
+  background: var(--kn-surface-sunken);
+  gap: 0.1875rem;
+}
+
+/* Visually hidden, still focusable and announced. */
+.pico .kn-presentation [type="radio"].kn-presentation__input {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  opacity: 0;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+.pico .kn-presentation label.kn-presentation__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 1rem;
+  cursor: pointer;
+  color: var(--kn-text);
+  border-radius: calc(var(--kn-radius-lg) - 0.1875rem);
+  font-family: var(--kn-font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variation-settings: var(--kn-fraunces-text);
+}
+
+.pico .kn-presentation label.kn-presentation__label:hover {
+  color: var(--kn-accent-text);
+}
+
+.pico
+  .kn-presentation
+  .kn-presentation__input:checked
+  + label.kn-presentation__label {
+  color: var(--kn-accent-on);
+  background: var(--kn-accent);
+}
+
+.pico
+  .kn-presentation
+  .kn-presentation__input:focus-visible
+  + label.kn-presentation__label {
+  outline: 2px solid var(--kn-accent);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .pico
+    .kn-presentation
+    .kn-presentation__input:checked
+    + label.kn-presentation__label {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .pico fieldset.kn-presentation.kn-presentation {
+    display: none;
+  }
+}

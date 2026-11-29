@@ -1,0 +1,251 @@
+/**
+ * @file
+ * Knowles skin for the Scrapbook module's components.
+ *
+ * Loaded only where a Scrapbook card renders: knowles.info.yml extends
+ * core/components.scrapbook--card with this library, so Knowles works with
+ * or without Scrapbook installed. Scrapbook's selectors have zero
+ * specificity and every value here goes through its custom properties.
+ *
+ *   1. Default: Scrapbook's card in Knowles colors and type.
+ *   2. Element resets inside cards (Pico and Knowles style bare elements).
+ *   3. Archival: paper in the parchment scheme on both page schemes, brass
+ *      ink, Fraunces labels, leather folders, brass photo corners.
+ *   4. Archival artwork: map fragment and seal.
+ *   5. Print.
+ */
+
+/* -------------------------------------------------------------------------
+ * 1. Default: the desk-blotter card from cards.css.
+ * ---------------------------------------------------------------------- */
+.pico .sbk-card {
+  --sbk-card-bg:
+    var(--kn-grain) repeat,
+    linear-gradient(
+      180deg,
+      color-mix(in sRGB, var(--kn-surface-raised) 60%, var(--kn-surface)),
+      var(--kn-surface)
+    );
+  --sbk-card-color: var(--kn-heading);
+  --sbk-card-muted-color: var(--kn-text-muted);
+  --sbk-card-border: 1px solid var(--kn-rule);
+  --sbk-card-radius: var(--kn-radius);
+  --sbk-card-shadow: var(--kn-shadow-md);
+  --sbk-card-shadow-hover: var(--kn-shadow-lg);
+  --sbk-card-lift: -2px;
+  --sbk-card-transition-duration: var(--kn-duration);
+  --sbk-card-title-font-size: 1.35rem;
+  --sbk-card-link-color: var(--kn-accent-text);
+  --sbk-card-focus-color: var(--kn-accent);
+  --sbk-card-media-bg: var(--kn-surface-sunken);
+  --sbk-card-badge-bg: var(--kn-hunter);
+  --sbk-card-badge-color: var(--kn-bone);
+  --sbk-card-badge-radius: var(--kn-radius);
+}
+
+.pico .sbk-card .sbk-card__title {
+  margin: 0;
+  color: var(--sbk-card-color);
+  font-family: var(--kn-font-display);
+  font-size: var(--sbk-card-title-font-size);
+  font-variation-settings: var(--kn-fraunces-text);
+}
+
+/* 0,3,1 to match the hgroup deck rule in base.css. */
+.pico .sbk-card hgroup > .sbk-card__kicker {
+  margin: 0.3rem 0 0;
+  letter-spacing: 0.14em;
+  color: var(--kn-accent-text);
+  font-family: var(--kn-font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Element resets inside cards.
+ * ---------------------------------------------------------------------- */
+.pico .sbk-card :is(hgroup, figure, dl, dd) {
+  margin: 0;
+}
+
+.pico .sbk-card dd {
+  color: inherit;
+}
+
+.pico .sbk-card figure figcaption {
+  text-align: start;
+  font-style: normal;
+}
+
+/* Pico pads figcaption at 0,1,2; put Scrapbook's caption spacing back. */
+.pico .sbk-card figure .sbk-card__caption {
+  padding: 0.5rem var(--sbk-card-padding, 1.5rem) 0;
+}
+
+.pico [data-sbk-presentation="archival"] .sbk-card figure .sbk-card__caption {
+  padding: 0.55rem 0 0;
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Archival.
+ *    The paper always uses the parchment scheme, as .card--note does, so
+ *    ink contrast is the same on the dark and light page.
+ * ---------------------------------------------------------------------- */
+.pico [data-sbk-presentation="archival"] {
+  --sbk-arch-paper: var(--kn-parchment);
+  --sbk-arch-paper-deep: var(--kn-parchment-deep);
+  --sbk-arch-texture: var(--kn-grain-paper);
+  --sbk-arch-edge: var(--kn-vellum);
+  --sbk-arch-ink: var(--kn-lampblack); /* 14.3:1 on parchment */
+  --sbk-arch-heading: #1a1715;
+  --sbk-arch-ink-muted: var(--kn-lampblack-muted); /* 5.3:1 */
+  --sbk-arch-accent-ink: var(--kn-brass-ink); /* 5.6:1 */
+  --sbk-arch-note-ink: var(--kn-brass-ink-deep);
+  --sbk-arch-focus: var(--kn-brass-ink); /* brass itself is 2.2:1 on paper */
+  --sbk-arch-rule: color-mix(in sRGB, var(--kn-brass-ink) 35%, transparent);
+  --sbk-arch-rule-strong: color-mix(
+    in sRGB,
+    var(--kn-brass-ink) 65%,
+    transparent
+  );
+  --sbk-arch-mount: #f8f4ec;
+  --sbk-arch-mount-shadow:
+    inset 0 0 0 4px #f4efe6,
+    inset 0 0 0 5px color-mix(in sRGB, var(--kn-brass-ink) 55%, transparent),
+    inset 0 0 30px rgb(120, 85, 40, 0.16);
+  --sbk-arch-print: #fffdf8;
+  --sbk-arch-stub: color-mix(in sRGB, var(--kn-brass) 8%, transparent);
+  --sbk-arch-corner: linear-gradient(
+    135deg,
+    color-mix(in sRGB, var(--kn-brass) 60%, white),
+    var(--kn-brass) 45%,
+    color-mix(in sRGB, var(--kn-brass) 70%, black)
+  );
+  --sbk-arch-shadow:
+    0 1px 1px rgb(60, 40, 20, 0.15),
+    0 14px 26px -14px rgb(var(--kn-shadow-color) / 0.75);
+  --sbk-arch-shadow-raised:
+    0 1px 1px rgb(60, 40, 20, 0.15),
+    0 22px 36px -16px rgb(var(--kn-shadow-color) / 0.85);
+  --sbk-arch-font-display: var(--kn-font-display);
+  --sbk-arch-font-label: var(--kn-font-display);
+  --sbk-arch-font-note: var(--kn-font-display);
+  --sbk-arch-backing: var(--kn-hunter);
+}
+
+/* Pico and Knowles color bare elements from scheme variables; point them at
+   paper values inside archival cards. */
+.pico [data-sbk-presentation="archival"] .sbk-card,
+.pico .sbk-card[data-sbk-presentation="archival"] {
+  --pico-color: var(--kn-lampblack);
+  --pico-muted-color: var(--kn-lampblack-muted);
+  --pico-primary: var(--kn-brass-ink);
+  --pico-primary-hover: var(--kn-brass-ink-deep);
+  --pico-primary-underline: color-mix(
+    in sRGB,
+    var(--kn-brass-ink) 55%,
+    transparent
+  );
+  --pico-primary-hover-underline: var(--kn-brass-ink-deep);
+  --kn-text: var(--kn-lampblack);
+  --kn-text-muted: var(--kn-lampblack-muted);
+  --kn-heading: #1a1715;
+  --kn-accent: var(--kn-brass-ink); /* drives .pico :focus-visible */
+  --kn-accent-text: var(--kn-brass-ink);
+  --kn-accent-hover: var(--kn-brass-ink-deep);
+}
+
+.pico [data-sbk-presentation="archival"] .sbk-card__title {
+  letter-spacing: -0.01em;
+  color: var(--sbk-arch-heading);
+  font-size: clamp(1.25rem, 1rem + 2.2cqi, 1.75rem);
+  font-weight: 600;
+  font-variation-settings:
+    "SOFT" 30,
+    "WONK" 0,
+    "opsz" 72;
+}
+
+/* Back to Scrapbook's ruled catalogue label. */
+.pico [data-sbk-presentation="archival"] hgroup > .sbk-card__kicker {
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.12em;
+  color: var(--sbk-arch-accent-ink);
+  font-size: 1rem;
+}
+
+/* Field notes: the theme's "hand-inked" Fraunces, never a script face. */
+.pico [data-sbk-presentation="archival"] .sbk-detail__note {
+  font-style: italic;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
+}
+
+.pico [data-sbk-presentation="archival"] .sbk-card__meta dt {
+  color: var(--sbk-arch-ink-muted);
+}
+
+/* Folders in the three leather dyes of .card--book, by position. */
+.pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 1),
+.pico .sbk-grid[data-sbk-presentation="archival"] > :nth-child(3n + 1) {
+  --sbk-arch-backing:
+    var(--kn-grain-leather) repeat,
+    linear-gradient(160deg, #4f6857, var(--kn-hunter) 55%, #1f2c23);
+}
+
+.pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 2),
+.pico .sbk-grid[data-sbk-presentation="archival"] > :nth-child(3n + 2) {
+  --sbk-arch-backing:
+    var(--kn-grain-leather) repeat,
+    linear-gradient(160deg, #7b3d3f, var(--kn-oxblood) 55%, #3b1b1c);
+}
+
+.pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n),
+.pico .sbk-grid[data-sbk-presentation="archival"] > :nth-child(3n) {
+  --sbk-arch-backing:
+    var(--kn-grain-leather) repeat,
+    linear-gradient(160deg, #614c3c, #4a3a2e 55%, #261d17);
+}
+
+/* Brass photo corners cast a small shadow, like .frame--cornered. */
+.pico [data-sbk-presentation="archival"] .sbk-card__media::before,
+.pico [data-sbk-presentation="archival"] .sbk-card__media::after {
+  box-shadow: 0 1px 2px rgb(0, 0, 0, 0.4);
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Archival artwork. Decorative only, drawn for this theme (GPL).
+ *    The map fragment has no place names, so it makes no claim about where
+ *    anything happened; it shows only on folder edges. The seal is a plain
+ *    lozenge with no letters or star, so it can't read as an award.
+ * ---------------------------------------------------------------------- */
+.pico [data-sbk-presentation="archival"] {
+  --sbk-arch-map-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 380' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='600' height='380' fill='%23c9b285'/%3E%3Cg fill='none' stroke='%23a88e62' stroke-width='.8' opacity='.7'%3E%3Cpath d='M0 76h600M0 152h600M0 228h600M0 304h600M120 0v380M240 0v380M360 0v380M480 0v380'/%3E%3C/g%3E%3Cpath d='M40 330c30-40 20-90 60-120s90-10 110-60 60-70 110-60 70 40 120 30 80-50 130-40v280H40z' fill='%23b39a6b' stroke='%235a4a36' stroke-width='2'/%3E%3Cpath d='M300 260c20-10 40-30 70-25s50 20 80 10' fill='none' stroke='%233a4f41' stroke-width='2.5'/%3E%3Cg transform='translate(510 80)' stroke='%235c2c2e' fill='%235c2c2e'%3E%3Ccircle r='34' fill='none' stroke-width='1.2'/%3E%3Ccircle r='28' fill='none' stroke-width='.6'/%3E%3Cpath d='M0-40L6 0 0 40-6 0z' fill-opacity='.85'/%3E%3Cpath d='M-40 0L0 6 40 0 0-6z' fill-opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+  --sbk-arch-seal-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3c5 0 7 3 11 4s8 0 10 4 1 7 3 10 5 6 4 10-4 6-4 10 2 8-1 11-7 2-10 4-6 5-10 5-7-3-11-4-8 1-10-3-1-7-3-10-5-6-4-10 4-6 4-10-2-8 1-11 7-2 10-4 6-5 9-5z' fill='%235c2c2e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%234a2224'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c5a059' stroke-width='1.4' opacity='.85'/%3E%3Cpath d='M32 23l7 9-7 9-7-9z' fill='none' stroke='%23c5a059' stroke-width='1.6' opacity='.85'/%3E%3C/svg%3E");
+}
+
+/* -------------------------------------------------------------------------
+ * 5. Print. Knowles has no print styles yet; this covers the cards only.
+ * ---------------------------------------------------------------------- */
+@media print {
+  .pico .sbk-card {
+    --sbk-card-bg: #fff;
+    --sbk-card-color: #000;
+    --sbk-card-muted-color: #333;
+    --sbk-card-border: 1px solid #000;
+    --sbk-card-shadow: none;
+    --sbk-card-shadow-hover: none;
+    --sbk-card-link-color: #000;
+    --sbk-card-badge-bg: #fff;
+    --sbk-card-badge-color: #000;
+  }
+
+  .pico [data-sbk-presentation="archival"] {
+    --sbk-arch-texture: none;
+    --sbk-arch-mount-shadow: none;
+    --sbk-arch-corner: #000;
+  }
+}

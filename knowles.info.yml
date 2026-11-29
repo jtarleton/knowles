@@ -11,6 +11,12 @@ libraries:
   - knowles/pico
   - knowles/global
 
+# Style the Scrapbook module's components where they render. Extending a
+# library that doesn't exist does nothing, so Scrapbook stays optional.
+libraries-extend:
+  core/components.scrapbook--card:
+    - knowles/scrapbook
+
 regions:
   header: 'Header (branding and menus)'
   primary_menu: 'Primary menu'
