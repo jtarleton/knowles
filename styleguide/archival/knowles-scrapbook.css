@@ -1,0 +1,304 @@
+/**
+ * @file
+ * PROPOSAL for the Knowles theme: how Knowles dresses Scrapbook.
+ *
+ * Design-stage file. Intended home: knowles/css/components/scrapbook.css in
+ * a `knowles/scrapbook` library, attached with libraries-extend to
+ * core/components.scrapbook--card, so it loads only where a Scrapbook card
+ * renders and Knowles never depends on Scrapbook.
+ *
+ * Every value comes from tokens.css (--kn-*). New tokens are marked NEW.
+ *
+ *   1. Default bridge: --sbk-card-* from --kn-* (no such bridge exists in
+ *      Knowles 1.0.0; without it Scrapbook's white fallback card shows).
+ *   2. Pico resets inside cards.
+ *   3. Presentation switch.
+ *   4. Archival palette, type and materials.
+ *   5. Knowles-only motifs: leather folders, brass corners, map, seal,
+ *      masthead.
+ *   6. Print (theme-wide gap: Knowles 1.0.0 has no print styles).
+ */
+
+/* -------------------------------------------------------------------------
+ * 1. Default bridge: the desk-blotter card from cards.css, in sbk terms.
+ * ---------------------------------------------------------------------- */
+.pico .sbk-card {
+  --sbk-card-bg: var(--kn-grain) repeat, linear-gradient(180deg, color-mix(in sRGB, var(--kn-surface-raised) 60%, var(--kn-surface)), var(--kn-surface));
+  --sbk-card-color: var(--kn-heading);
+  --sbk-card-muted-color: var(--kn-text-muted);
+  --sbk-card-border: 1px solid var(--kn-rule);
+  --sbk-card-radius: var(--kn-radius);
+  --sbk-card-shadow: var(--kn-shadow-md);
+  --sbk-card-shadow-hover: var(--kn-shadow-lg);
+  --sbk-card-lift: -2px;
+  --sbk-card-transition-duration: var(--kn-duration);
+  --sbk-card-title-font-size: 1.35rem;
+  --sbk-card-focus-color: var(--kn-accent);
+  --sbk-card-media-bg: var(--kn-surface-sunken);
+  --sbk-card-badge-bg: var(--kn-hunter);
+  --sbk-card-badge-color: var(--kn-bone);
+  --sbk-card-badge-radius: var(--kn-radius);
+}
+
+.pico .sbk-card__title {
+  margin: 0;
+  font-family: var(--kn-font-display);
+  font-variation-settings: var(--kn-fraunces-text);
+}
+
+.pico .sbk-card__kicker {
+  letter-spacing: 0.16em;
+  text-transform: none;
+  color: var(--kn-accent-text);
+  font-size: 0.85rem;
+  font-variant-caps: all-small-caps;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Pico resets inside cards (Pico's element rules outrank :where()).
+ * ---------------------------------------------------------------------- */
+.pico .sbk-card :is(figure, dl, dd, pre) {
+  margin: 0;
+}
+.pico .sbk-card figure figcaption {
+  padding-top: 0.4rem;
+  text-align: start;
+  font-style: normal;
+}
+.pico .sbk-card pre {
+  margin-top: 0.85rem;
+  font-size: 0.8125rem;
+  overflow-x: auto;
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Presentation switch: brass-ringed, like the header search button.
+ * ---------------------------------------------------------------------- */
+.pico .sbk-presentation {
+  --sbk-presentation-legend-color: var(--kn-text-muted);
+  --sbk-presentation-border: var(--kn-rule-strong);
+  --sbk-presentation-radius: var(--kn-radius-lg);
+  --sbk-presentation-bg: var(--kn-surface-sunken);
+  --sbk-presentation-color: var(--kn-text);
+  --sbk-presentation-active-bg: var(--kn-accent);
+  --sbk-presentation-active-color: var(--kn-accent-on);
+  --sbk-presentation-focus: var(--kn-accent);
+}
+.pico .sbk-presentation__legend {
+  letter-spacing: 0.14em;
+  font-family: var(--kn-font-display);
+  font-variant-caps: all-small-caps;
+}
+/* Pico draws radios at 0,2,0; this hides the drawing, keeps the input. */
+.pico .sbk-presentation input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+/* 0,3,0 to beat forms.css `.pico label:not(.option)` (block, margin). */
+.pico .sbk-presentation .sbk-presentation__label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  color: var(--kn-text);
+  font-size: 0.95rem;
+  font-family: var(--kn-font-display);
+  font-weight: 600;
+  font-variation-settings: var(--kn-fraunces-text);
+}
+
+.pico .sbk-presentation input:checked + .sbk-presentation__label {
+  color: var(--kn-accent-on);
+  background: var(--kn-accent);
+}
+.pico .sbk-presentation .sbk-presentation__label:hover {
+  color: var(--kn-accent-hover);
+}
+.pico .sbk-presentation input:checked + .sbk-presentation__label:hover {
+  color: var(--kn-accent-on);
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Archival palette, type and materials.
+ *    Paper is always the parchment scheme, on the dark and light page alike,
+ *    as .card--note already does.
+ * ---------------------------------------------------------------------- */
+.pico [data-sbk-presentation="archival"] {
+  --sbk-arch-paper: var(--kn-parchment);
+  --sbk-arch-paper-deep: var(--kn-parchment-deep);
+  --sbk-arch-texture: var(--kn-grain-paper);
+  --sbk-arch-edge: var(--kn-vellum);
+  --sbk-arch-ink: var(--kn-lampblack); /* 14.3:1 on parchment */
+  --sbk-arch-heading: #1a1715;
+  --sbk-arch-ink-muted: var(--kn-lampblack-muted); /* 5.3:1, 4.8:1 on deep */
+  --sbk-arch-accent-ink: var(--kn-brass-ink); /* 5.6:1, 5.0:1 on deep */
+  --sbk-arch-note-ink: var(--kn-brass-ink-deep); /* 8.0:1 */
+  --sbk-arch-focus: var(--kn-brass-ink); /* brass itself is 2.2:1 on paper */
+  --sbk-arch-rule: color-mix(in sRGB, var(--kn-brass-ink) 35%, transparent);
+  --sbk-arch-rule-strong: color-mix(in sRGB, var(--kn-brass-ink) 65%, transparent);
+  --sbk-arch-mount: #f8f4ec;
+  --sbk-arch-mount-shadow: inset 0 0 0 4px #f4efe6, inset 0 0 0 5px color-mix(in sRGB, var(--kn-brass-ink) 55%, transparent), inset 0 0 30px rgb(120, 85, 40, 0.16);
+  --sbk-arch-print: #fffdf8;
+  --sbk-arch-stub: color-mix(in sRGB, var(--kn-brass) 8%, transparent);
+  --sbk-arch-corner: linear-gradient(135deg, color-mix(in sRGB, var(--kn-brass) 60%, white), var(--kn-brass) 45%, color-mix(in sRGB, var(--kn-brass) 70%, black));
+  --sbk-arch-shadow: 0 1px 1px rgb(60, 40, 20, 0.15), 0 14px 26px -14px rgb(var(--kn-shadow-color) / 0.75);
+  --sbk-arch-shadow-raised: 0 1px 1px rgb(60, 40, 20, 0.15), 0 22px 36px -16px rgb(var(--kn-shadow-color) / 0.85);
+  --sbk-arch-font-display: var(--kn-font-display);
+  --sbk-arch-font-label: var(--kn-font-display);
+  --sbk-arch-font-note: var(--kn-font-display);
+  --sbk-arch-seal-image: none;
+  --sbk-arch-backing: var(--kn-hunter);
+}
+
+/* Pico colours links, headings and code from root-resolved variables;
+   point them at paper values inside archival cards. */
+.pico [data-sbk-presentation="archival"] .sbk-card {
+  --pico-color: var(--kn-lampblack);
+  --pico-muted-color: var(--kn-lampblack-muted);
+  --pico-h3-color: #1a1715;
+  --pico-primary: var(--kn-brass-ink);
+  --pico-primary-hover: var(--kn-brass-ink-deep);
+  --pico-primary-underline: color-mix(in sRGB, var(--kn-brass-ink) 55%, transparent);
+  --pico-primary-hover-underline: var(--kn-brass-ink-deep);
+  --pico-code-background-color: #fffdf8;
+  --pico-code-color: var(--kn-lampblack);
+  --pico-h2-color: #1a1715;
+  --pico-h4-color: #1a1715;
+  --pico-h5-color: #1a1715;
+  --pico-h6-color: var(--kn-lampblack-muted);
+  /* Knowles' own rules (dt, dd, p, labels, focus) read these at the element,
+     so redeclaring the parchment values here re-inks everything on paper. */
+  --kn-text: var(--kn-lampblack);
+  --kn-text-muted: var(--kn-lampblack-muted);
+  --kn-heading: #1a1715;
+  --kn-accent: var(--kn-brass-ink); /* drives .pico :focus-visible */
+  --kn-accent-text: var(--kn-brass-ink);
+  --kn-accent-hover: var(--kn-brass-ink-deep);
+  --kn-rule: color-mix(in sRGB, var(--kn-brass-ink) 35%, transparent);
+  --kn-rule-strong: color-mix(in sRGB, var(--kn-brass-ink) 65%, transparent);
+  --kn-rule-faint: rgb(34, 32, 31, 0.1);
+
+  color: var(--kn-lampblack);
+}
+
+.pico [data-sbk-presentation="archival"] .sbk-card__title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 72;
+}
+
+/* Field notes: the theme's "hand-inked" Fraunces, never a script face. */
+.pico [data-sbk-presentation="archival"] .sbk-detail__note {
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+.pico [data-sbk-presentation="archival"] .sbk-card__meta dd {
+  color: var(--kn-lampblack);
+}
+
+.pico [data-sbk-presentation="archival"] .sbk-card :is(code, pre) {
+  border: 1px solid var(--kn-vellum);
+}
+
+/* -------------------------------------------------------------------------
+ * 5. Knowles-only motifs
+ * ---------------------------------------------------------------------- */
+
+/* Brass photo corners: the same metal as .frame--cornered. */
+.pico [data-sbk-presentation="archival"] .sbk-card__media::before,
+.pico [data-sbk-presentation="archival"] .sbk-card__media::after {
+  box-shadow: 0 1px 2px rgb(0, 0, 0, 0.4);
+}
+
+/* Folders in the three leather dyes of .card--book, by position. */
+.pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 1) {
+  --sbk-arch-backing: linear-gradient(160deg, #4f6857, var(--kn-hunter) 55%, #1f2c23);
+}
+.pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 2) {
+  --sbk-arch-backing: linear-gradient(160deg, #7b3d3f, var(--kn-oxblood) 55%, #3b1b1c);
+}
+.pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n) {
+  --sbk-arch-backing: linear-gradient(160deg, #614c3c, #4a3a2e 55%, #261d17);
+}
+.pico [data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__frame::before {
+  background-image: var(--kn-grain-leather), var(--sbk-arch-backing);
+  background-repeat: repeat, no-repeat;
+}
+
+/* NEW asset: a map fragment with no place names, so it can't be read as a
+   claim about where anything happened. Decorative; it shows only on the
+   folder edges, never under text. */
+.pico [data-sbk-presentation="archival"] [data-sbk-accent~="map"] .sbk-card__frame::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 380' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='600' height='380' fill='%23c9b285'/%3E%3Cg fill='none' stroke='%23a88e62' stroke-width='.8' opacity='.7'%3E%3Cpath d='M0 76h600M0 152h600M0 228h600M0 304h600M120 0v380M240 0v380M360 0v380M480 0v380'/%3E%3C/g%3E%3Cpath d='M40 330c30-40 20-90 60-120s90-10 110-60 60-70 110-60 70 40 120 30 80-50 130-40v280H40z' fill='%23b39a6b' stroke='%235a4a36' stroke-width='2'/%3E%3Cpath d='M300 260c20-10 40-30 70-25s50 20 80 10' fill='none' stroke='%233a4f41' stroke-width='2.5'/%3E%3Cg transform='translate(510 80)' stroke='%235c2c2e' fill='%235c2c2e'%3E%3Ccircle r='34' fill='none' stroke-width='1.2'/%3E%3Ccircle r='28' fill='none' stroke-width='.6'/%3E%3Cpath d='M0-40L6 0 0 40-6 0z' fill-opacity='.85'/%3E%3Cpath d='M-40 0L0 6 40 0 0-6z' fill-opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* NEW asset: an oxblood wax seal with a brass ring and a plain lozenge.
+   No letters, no star: nothing that reads as an award. knowles_jt may swap
+   in its J monogram. */
+.pico [data-sbk-presentation="archival"] [data-sbk-accent~="seal"] {
+  --sbk-arch-seal-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3c5 0 7 3 11 4s8 0 10 4 1 7 3 10 5 6 4 10-4 6-4 10 2 8-1 11-7 2-10 4-6 5-10 5-7-3-11-4-8 1-10-3-1-7-3-10-5-6-4-10 4-6 4-10-2-8 1-11 7-2 10-4 6-5 9-5z' fill='%235c2c2e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%234a2224'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c5a059' stroke-width='1.4' opacity='.85'/%3E%3Cpath d='M32 23l7 9-7 9-7-9z' fill='none' stroke='%23c5a059' stroke-width='1.6' opacity='.85'/%3E%3Cellipse cx='25' cy='20' rx='7' ry='3' fill='%23fff' opacity='.12' transform='rotate(-30 25 20)'/%3E%3C/svg%3E");
+}
+.pico [data-sbk-presentation="archival"] [data-sbk-accent~="seal"] .sbk-card__footer::after {
+  filter: drop-shadow(0 2px 2px rgb(0, 0, 0, 0.35));
+}
+
+/* Masthead: the one newspaper-type moment, on the collection title only. */
+.pico [data-sbk-presentation="archival"] .sbk-collection__head {
+  padding-bottom: 0.9rem;
+  border-bottom: 4px double var(--kn-rule-strong);
+}
+.pico [data-sbk-presentation="archival"] .sbk-collection__title {
+  font-size: clamp(2rem, 1.4rem + 2.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 144;
+}
+.pico [data-sbk-presentation="archival"] .sbk-collection__dateline {
+  letter-spacing: 0.14em;
+  color: var(--kn-text-muted);
+  font-family: var(--kn-font-display);
+  font-variant-caps: all-small-caps;
+}
+
+/* -------------------------------------------------------------------------
+ * 6. Print: Knowles 1.0.0 prints its dark scheme as pale text on white.
+ *    Theme-wide fix; belongs in knowles/css/base/print.css.
+ * ---------------------------------------------------------------------- */
+@media print {
+  :root:root,
+  :root [data-theme] {
+    --kn-page-bg: #fff;
+    --kn-bg: #fff;
+    --kn-surface: #fff;
+    --kn-surface-raised: #fff;
+    --kn-surface-sunken: #fff;
+    --kn-text: #000;
+    --kn-text-muted: #3d3833;
+    --kn-heading: #000;
+    --kn-accent-text: var(--kn-brass-ink-deep);
+    --kn-rule: #8f8676;
+    --kn-rule-strong: #4a4038;
+    --kn-grain: none;
+    --kn-shadow-sm: none;
+    --kn-shadow-md: none;
+    --kn-shadow-lg: none;
+  }
+  body {
+    background: #fff;
+  }
+  .pico [data-sbk-presentation="archival"] {
+    --sbk-arch-texture: none;
+    --sbk-arch-mount-shadow: none;
+    --sbk-arch-corner: #000;
+  }
+  .pico [data-sbk-presentation="archival"] [data-sbk-accent~="seal"] .sbk-card__footer::after {
+    display: none;
+  }
+}

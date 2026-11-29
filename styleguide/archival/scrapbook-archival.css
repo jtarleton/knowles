@@ -1,0 +1,733 @@
+/**
+ * @file
+ * PROPOSAL for drupal/scrapbook: the Archival presentation.
+ *
+ * Design-stage file. It lives next to the Knowles style guide only so the
+ * specimen can load it; the intended home is
+ * scrapbook/components/card/card.css (section 1) and a new
+ * scrapbook/components/collection/collection.css (sections 2-6).
+ *
+ * Rules kept from Scrapbook's existing CSS:
+ *   - every selector is wrapped in :where(), so specificity is zero;
+ *   - themeable values are custom properties with neutral fallbacks;
+ *   - nothing here names Knowles, a font family or an image.
+ *
+ * Markup contract (one DOM for both presentations):
+ *   section.sbk-collection[data-sbk-presentation="default|archival"]
+ *     div.sbk-grid
+ *       div.sbk-card[data-sbk-composition="plate|dossier|contact"]
+ *                   [data-sbk-accent="seal|map" (optional)]
+ *         div.sbk-card__frame          new; display: contents in Default
+ *           div.sbk-card__header       h3 title, p kicker, a link
+ *           div.sbk-card__media        primary figure
+ *           div.sbk-card__body
+ *           div.sbk-card__details      new; secondary figures
+ *           dl.sbk-card__meta          new; date, role, release...
+ *           div.sbk-card__footer       badges
+ */
+
+/* =========================================================================
+ * 1. Additions that apply in every presentation (Default included).
+ *    They only render when the new props/slots are filled, so existing
+ *    Default cards are unchanged.
+ * ====================================================================== */
+
+:where(.sbk-card__frame) {
+  display: contents;
+}
+
+/* The kicker follows the title in the DOM (headings stay the first thing a
+   screen reader meets) and is moved above it visually. It is plain text,
+   so focus order is unaffected. */
+:where(.sbk-card__kicker) {
+  order: -1;
+  flex-basis: 100%;
+  margin: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sbk-card-muted-color, #595959);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+:where(.sbk-card__meta) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0 var(--sbk-card-padding, 1.5rem) 1rem;
+  color: var(--sbk-card-muted-color, #595959);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+:where(.sbk-card__meta-item) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4em;
+  min-width: 0;
+}
+
+:where(.sbk-card__meta-item) :where(dt) {
+  font-weight: 600;
+}
+
+:where(.sbk-card__meta-item) :where(dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+:where(.sbk-card__details) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  padding: 0 var(--sbk-card-padding, 1.5rem) 1rem;
+}
+
+:where(.sbk-detail) {
+  min-width: 0;
+  margin: 0;
+}
+
+:where(.sbk-detail) :where(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:where(.sbk-detail__caption) {
+  margin-block-start: 0.4rem;
+  color: var(--sbk-card-muted-color, #595959);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+:where(.sbk-detail__note) {
+  display: block;
+  font-style: italic;
+}
+
+:where(.sbk-card__title) {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* A captioned primary image: the ratio moves from the media box to the
+   image, so the caption isn't clipped by overflow: hidden. */
+:where(.sbk-card__media:has(figcaption)) {
+  aspect-ratio: auto;
+}
+
+:where(.sbk-card__media:has(figcaption)) :where(img, svg, video, .sbk-placeholder) {
+  height: auto;
+  aspect-ratio: var(--sbk-card-media-aspect-ratio, 5 / 3);
+}
+
+:where(.sbk-card__media) :where(figcaption) {
+  padding: 0.5rem var(--sbk-card-padding, 1.5rem) 0;
+  color: var(--sbk-card-muted-color, #595959);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* =========================================================================
+ * 2. Collection and presentation switch
+ * ====================================================================== */
+
+:where(.sbk-collection) {
+  container: sbk-collection / inline-size;
+}
+
+:where(.sbk-collection__head) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-block-end: 1.5rem;
+}
+
+:where(.sbk-collection__title) {
+  margin: 0;
+}
+
+:where(.sbk-collection__dateline) {
+  margin: 0.25rem 0 0;
+  color: var(--sbk-card-muted-color, #595959);
+  font-size: 0.875rem;
+}
+
+:where(.sbk-presentation) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+:where(.sbk-presentation[hidden]) {
+  display: none;
+}
+
+:where(.sbk-presentation__legend) {
+  color: var(--sbk-presentation-legend-color, #595959);
+  font-size: 0.875rem;
+}
+
+:where(.sbk-presentation__options) {
+  display: inline-flex;
+  padding: 0.1875rem;
+  border: 1px solid var(--sbk-presentation-border, #8a8a8a);
+  border-radius: var(--sbk-presentation-radius, 0.375rem);
+  background: var(--sbk-presentation-bg, transparent);
+  gap: 0.1875rem;
+}
+
+/* The radio stays in the accessibility tree and keyboard order; only its
+   native drawing is hidden. */
+:where(.sbk-presentation__input) {
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  white-space: nowrap;
+  opacity: 0;
+  clip-path: inset(50%);
+}
+
+:where(.sbk-presentation__label) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 1rem;
+  cursor: pointer;
+  color: var(--sbk-presentation-color, #1a1a1a);
+  border-radius: calc(var(--sbk-presentation-radius, 0.375rem) - 0.1875rem);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+:where(.sbk-presentation__input:checked + .sbk-presentation__label) {
+  color: var(--sbk-presentation-active-color, #fff);
+  background: var(--sbk-presentation-active-bg, #1a1a1a);
+}
+
+:where(.sbk-presentation__input:focus-visible + .sbk-presentation__label) {
+  outline: 2px solid var(--sbk-presentation-focus, #0b57d0);
+  outline-offset: 2px;
+}
+
+/* =========================================================================
+ * 3. Archival: shared card treatment
+ *    Everything below is scoped to [data-sbk-presentation="archival"].
+ * ====================================================================== */
+
+:where([data-sbk-presentation="archival"] .sbk-grid) {
+  --sbk-grid-gap: var(--sbk-arch-grid-gap, 2.5rem 2rem);
+  --sbk-card-lift: 0;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card) {
+  /* Per-item variation. Set by position below, never at random. */
+  --sbk-arch-tilt: 0deg;
+  --sbk-arch-shift-x: 0.45rem;
+  --sbk-arch-shift-y: 0.55rem;
+  --sbk-arch-p: var(--sbk-arch-pad, 1.25rem);
+
+  container: sbk-card / inline-size;
+  align-self: start;
+  overflow: visible;
+  height: auto;
+  color: var(--sbk-arch-ink, #1f1d1b);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  rotate: 0deg;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card):hover,
+:where([data-sbk-presentation="archival"] .sbk-card):focus-within {
+  box-shadow: none;
+}
+
+/* Stable rhythm: three tilts and shifts by position. Only the backing
+   layer uses them; text is never rotated. */
+:where([data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 1)) {
+  --sbk-arch-tilt: -0.9deg;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 2)) {
+  --sbk-arch-tilt: 0.7deg;
+  --sbk-arch-shift-x: -0.45rem;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n)) {
+  --sbk-arch-tilt: -0.4deg;
+  --sbk-arch-shift-y: 0.7rem;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__frame) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+  gap: 0.85rem 1.5rem;
+  height: 100%;
+}
+
+/* Paper sheet: always present, behind the content. Absolutely placed so
+   it covers the frame's padding too (a grid area would stop inside it). */
+:where([data-sbk-presentation="archival"] .sbk-card__frame)::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--sbk-arch-edge, #d6d0c4);
+  background: var(--sbk-arch-texture, none) repeat, var(--sbk-arch-paper, #fbfaf7);
+  box-shadow: var(--sbk-arch-shadow, 0 1px 1px rgb(0, 0, 0, 0.12), 0 12px 24px -14px rgb(0, 0, 0, 0.45));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-sbk-presentation="archival"] .sbk-card__frame)::after {
+    transition: box-shadow var(--sbk-card-transition-duration, 0.2s) ease;
+  }
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card):hover :where(.sbk-card__frame)::after,
+:where([data-sbk-presentation="archival"] .sbk-card):focus-within :where(.sbk-card__frame)::after {
+  box-shadow: var(--sbk-arch-shadow-raised, 0 1px 1px rgb(0, 0, 0, 0.12), 0 18px 32px -14px rgb(0, 0, 0, 0.55));
+}
+
+/* Reset Scrapbook's Default paddings; the frame spaces things now. */
+:where([data-sbk-presentation="archival"]) :where(.sbk-card__header, .sbk-card__body, .sbk-card__footer, .sbk-card__meta, .sbk-card__details) {
+  min-width: 0;
+  padding: 0;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__header) {
+  grid-area: head;
+  gap: 0.35rem 1rem;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__kicker) {
+  display: flex;
+  align-items: center;
+  letter-spacing: var(--sbk-arch-label-tracking, 0.12em);
+  text-transform: none;
+  color: var(--sbk-arch-accent-ink, #5b4a2a);
+  font-family: var(--sbk-arch-font-label, inherit);
+  font-size: 1rem;
+  font-variant-caps: all-small-caps;
+  gap: 0.6rem;
+}
+
+/* A short ruled lead-in, like a catalogue entry. */
+:where([data-sbk-presentation="archival"] .sbk-card__kicker)::before {
+  flex: 0 0 1.5rem;
+  height: 1px;
+  content: "";
+  background: currentcolor;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__title) {
+  color: var(--sbk-arch-heading, var(--sbk-arch-ink, #1f1d1b));
+  font-family: var(--sbk-arch-font-display, inherit);
+  font-size: clamp(1.3rem, 1rem + 2.2cqi, 1.75rem);
+  line-height: 1.15;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--sbk-arch-accent-ink, #5b4a2a);
+  font-size: 0.9375rem;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__link):focus-visible {
+  outline-color: var(--sbk-arch-focus, var(--sbk-arch-accent-ink, #5b4a2a));
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__body) {
+  grid-area: body;
+  max-width: var(--sbk-arch-measure, 62ch);
+  color: var(--sbk-arch-ink, #1f1d1b);
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__details) {
+  align-items: start;
+  grid-area: details;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__meta) {
+  display: grid;
+  grid-area: meta;
+  align-content: start;
+  color: var(--sbk-arch-ink, #1f1d1b);
+  gap: 0;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__meta-item) {
+  flex-direction: column;
+  padding-block: 0.45rem;
+  border-block-start: 1px solid var(--sbk-arch-rule, #cfc8bb);
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__meta-item) :where(dt) {
+  letter-spacing: var(--sbk-arch-label-tracking, 0.12em);
+  color: var(--sbk-arch-ink-muted, #5a554e);
+  font-family: var(--sbk-arch-font-label, inherit);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__meta-item) :where(dd) {
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__footer) {
+  grid-area: foot;
+  margin: 0;
+}
+
+/* Catalogue tags: outlined and typed, not filled. Not stamps: a stamp
+   reads as somebody's approval. */
+:where([data-sbk-presentation="archival"] .sbk-card__badge) {
+  padding: 0.3rem 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--sbk-arch-ink, #1f1d1b);
+  border: 1px solid var(--sbk-arch-rule-strong, #8f8676);
+  border-radius: 1px;
+  background: none;
+  font-family: var(--sbk-arch-font-label, inherit);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+}
+
+/* Mounted print (primary image in plate and contact). */
+:where([data-sbk-presentation="archival"] .sbk-card__media) {
+  position: relative;
+  overflow: visible;
+  padding: var(--sbk-arch-mat, 0.85rem);
+  border: 1px solid var(--sbk-arch-edge, #d6d0c4);
+  background: var(--sbk-arch-mount, #f1eee7);
+  align-self: start;
+  grid-area: media;
+  aspect-ratio: auto;
+  box-shadow: var(--sbk-arch-mount-shadow, inset 0 0 0 4px rgb(255, 255, 255, 0.5));
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__media) :where(div, figure, picture) {
+  height: auto;
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__media) :where(img, svg, video, .sbk-placeholder) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sbk-arch-rule-strong, #8f8676);
+  aspect-ratio: var(--sbk-card-media-aspect-ratio, 5 / 3);
+  object-fit: cover;
+}
+
+/* Photo corners. Decorative pseudo-elements: no text, no pointer events. */
+:where([data-sbk-presentation="archival"] .sbk-card__media)::before,
+:where([data-sbk-presentation="archival"] .sbk-card__media)::after {
+  position: absolute;
+  width: var(--sbk-arch-corner-size, 1.1rem);
+  height: var(--sbk-arch-corner-size, 1.1rem);
+  content: "";
+  pointer-events: none;
+  background: var(--sbk-arch-corner, #7d7466);
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__media)::before {
+  top: calc(var(--sbk-arch-mat, 0.85rem) - 0.3rem);
+  left: calc(var(--sbk-arch-mat, 0.85rem) - 0.3rem);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__media)::after {
+  right: calc(var(--sbk-arch-mat, 0.85rem) - 0.3rem);
+  bottom: calc(var(--sbk-arch-mat, 0.85rem) - 0.3rem);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+:where([data-sbk-presentation="archival"] .sbk-card__media) :where(figcaption) {
+  padding-block-start: 0.55rem;
+  color: var(--sbk-arch-ink-muted, #5a554e);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* Small prints in a contact sheet. */
+:where([data-sbk-presentation="archival"] .sbk-detail) {
+  padding: 0.4rem 0.4rem 0.55rem;
+  border: 1px solid var(--sbk-arch-edge, #d6d0c4);
+  background: var(--sbk-arch-print, #fff);
+}
+
+:where([data-sbk-presentation="archival"] .sbk-detail__caption) {
+  color: var(--sbk-arch-ink-muted, #5a554e);
+}
+
+/* Field note: short, sparing, readable size. */
+:where([data-sbk-presentation="archival"] .sbk-detail__note) {
+  margin-block-start: 0.3rem;
+  padding-block-start: 0.3rem;
+  color: var(--sbk-arch-note-ink, var(--sbk-arch-accent-ink, #5b4a2a));
+  border-block-start: 1px dashed var(--sbk-arch-rule, #cfc8bb);
+  font-family: var(--sbk-arch-font-note, inherit);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+/* Wax seal (or any theme mark): opt-in with data-sbk-accent="seal". The
+   module only places it; the theme supplies the image. */
+:where([data-sbk-presentation="archival"] [data-sbk-accent~="seal"] .sbk-card__footer) {
+  padding-inline-end: calc(var(--sbk-arch-seal-size, 3.25rem) + 0.5rem);
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-accent~="seal"] .sbk-card__frame) > :where(.sbk-card__footer)::after {
+  position: absolute;
+  right: calc(var(--sbk-arch-seal-size, 3.25rem) * -0.25);
+  bottom: calc(var(--sbk-arch-p) * 0.6);
+  width: var(--sbk-arch-seal-size, 3.25rem);
+  height: var(--sbk-arch-seal-size, 3.25rem);
+  content: "";
+  pointer-events: none;
+  background: var(--sbk-arch-seal-image, none) center / contain no-repeat;
+}
+
+/* =========================================================================
+ * 4. Compositions
+ * ====================================================================== */
+
+/* --- 4a. Plate: mounted image above a catalogue label ------------------- */
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="plate"] .sbk-card__frame) {
+  grid-template-areas: "media" "head" "body" "details" "meta" "foot";
+  row-gap: 0.75rem;
+}
+
+/* The label is a separate strip under the mount, inset from its edges.
+   Here the sheet is a grid item spanning the label rows (z-index works on
+   grid items without positioning). */
+:where([data-sbk-presentation="archival"] [data-sbk-composition="plate"] .sbk-card__frame)::after {
+  position: static;
+  margin: 0.4rem var(--sbk-arch-label-inset, 0.75rem) 0;
+  grid-area: head-start / 1 / foot-end / -1;
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="plate"]) :where(.sbk-card__header, .sbk-card__body, .sbk-card__details, .sbk-card__meta, .sbk-card__footer) {
+  padding-inline: calc(var(--sbk-arch-label-inset, 0.75rem) + var(--sbk-arch-p));
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="plate"] .sbk-card__header) {
+  padding-block-start: calc(0.4rem + var(--sbk-arch-p));
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="plate"] .sbk-card__footer) {
+  padding-block-end: var(--sbk-arch-p);
+}
+
+/* Meta as a ruled row of cells, the proportions of a ticket. */
+:where([data-sbk-presentation="archival"] [data-sbk-composition="plate"] .sbk-card__meta) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  border-block-end: 1px solid var(--sbk-arch-rule, #cfc8bb);
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="plate"] .sbk-card__meta-item) {
+  padding-inline-end: 0.75rem;
+}
+
+/* --- 4b. Dossier: document on a folder backing, ticket-stub metadata --- */
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__frame) {
+  grid-template-areas: "head" "meta" "body" "details" "media" "foot";
+  padding: var(--sbk-arch-p);
+}
+
+/* Room above the sheet for the folder tab. */
+:where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"]) {
+  padding-block-start: var(--sbk-arch-tab-height, 0.8rem);
+}
+
+/* The folder behind the sheet: shifted, slightly turned, with a tab. */
+:where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__frame)::before {
+  position: absolute;
+  z-index: -2;
+  content: "";
+  inset: calc(var(--sbk-arch-tab-height, 0.8rem) * -1) 0 0;
+  pointer-events: none;
+  background: var(--sbk-arch-backing-texture, none) center / cover, var(--sbk-arch-backing, #d9d2c3);
+  box-shadow: var(--sbk-arch-shadow, 0 1px 1px rgb(0, 0, 0, 0.12), 0 12px 24px -14px rgb(0, 0, 0, 0.45));
+  translate: var(--sbk-arch-shift-x) var(--sbk-arch-shift-y);
+  rotate: var(--sbk-arch-tilt);
+  clip-path: polygon(0 var(--sbk-arch-tab-height, 0.8rem), 58% var(--sbk-arch-tab-height, 0.8rem), calc(58% + 0.8rem) 0, calc(100% - 0.6rem) 0, 100% var(--sbk-arch-tab-height, 0.8rem), 100% 100%, 0 100%);
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__meta) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  padding: 0.25rem 0.75rem 0.5rem;
+  border: 1px dashed var(--sbk-arch-rule-strong, #8f8676);
+  background: var(--sbk-arch-stub, rgb(0, 0, 0, 0.03));
+  column-gap: 1rem;
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__meta-item:first-child) {
+  border-block-start: 0;
+}
+
+/* --- 4c. Contact sheet: one primary print, small details, notes -------- */
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__frame) {
+  --sbk-arch-mat: 0.5rem;
+
+  grid-template-areas: "media" "details" "head" "body" "meta" "foot";
+  padding: var(--sbk-arch-p);
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__frame)::after {
+  background: var(--sbk-arch-texture, none) repeat, var(--sbk-arch-paper-deep, #f1eee7);
+}
+
+:where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__details) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.75rem;
+}
+
+/* =========================================================================
+ * 5. Container widths
+ * ====================================================================== */
+
+/* Wide card: dossier puts the ticket stub in a side column. */
+@container sbk-card (min-width: 34rem) {
+  :where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__frame) {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
+    grid-template-areas: "head meta" "body meta" "details meta" "media meta" "foot foot";
+  }
+
+  :where([data-sbk-presentation="archival"] [data-sbk-composition="dossier"] .sbk-card__meta) {
+    grid-template-columns: minmax(0, 1fr);
+    align-self: start;
+    border-width: 0 0 0 2px;
+    border-style: dotted;
+    background: none;
+  }
+}
+
+/* Wide card: contact sheet sets the details beside the primary print. */
+@container sbk-card (min-width: 40rem) {
+  :where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__frame) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "media details" "head head" "body meta" "foot meta";
+  }
+
+  :where([data-sbk-presentation="archival"] [data-sbk-composition="contact"] .sbk-card__details) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+}
+
+/* Narrow card: flatten. No tilt, a token offset, smaller corners. */
+@container sbk-card (max-width: 30rem) {
+  :where([data-sbk-presentation="archival"] .sbk-card__frame) {
+    --sbk-arch-tilt: 0deg;
+    --sbk-arch-shift-x: 0.25rem;
+    --sbk-arch-shift-y: 0.3rem;
+    --sbk-arch-p: 1rem;
+    --sbk-arch-mat: 0.5rem;
+    --sbk-arch-corner-size: 0.8rem;
+    --sbk-arch-label-inset: 0rem;
+    --sbk-arch-seal-size: 2.75rem;
+  }
+
+  /* Keep the seal inside the sheet so it can't widen the page. */
+  :where([data-sbk-presentation="archival"] [data-sbk-accent~="seal"] .sbk-card__frame) > :where(.sbk-card__footer)::after {
+    right: 0.5rem;
+  }
+}
+
+/* A contact sheet takes two cells when the collection is wide enough to
+   still show two columns. Single-column grids are left alone. */
+@container sbk-collection (min-width: 50rem) {
+  :where([data-sbk-presentation="archival"] .sbk-grid:not(.sbk-grid--columns-1) > [data-sbk-composition="contact"]) {
+    grid-column: span 2;
+  }
+}
+
+/* =========================================================================
+ * 6. Forced colors and print
+ * ====================================================================== */
+
+@media (forced-colors: active) {
+  :where([data-sbk-presentation="archival"] .sbk-card__frame)::after {
+    border: 1px solid CanvasText;
+  }
+
+  :where([data-sbk-presentation="archival"] .sbk-card__frame)::before,
+  :where([data-sbk-presentation="archival"] .sbk-card__media)::before,
+  :where([data-sbk-presentation="archival"] .sbk-card__media)::after {
+    display: none;
+  }
+}
+
+@media print {
+  :where(.sbk-presentation) {
+    display: none;
+  }
+
+  :where(.sbk-card) {
+    break-inside: avoid;
+    color: #000;
+    box-shadow: none;
+    translate: none;
+    rotate: none;
+  }
+
+  /* Print the destination after each card link. */
+  :where(.sbk-card__link[href^="http"])::after {
+    content: " (" attr(href) ")";
+    font-weight: 400;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  :where(.sbk-card__link) {
+    white-space: normal;
+  }
+
+  :where(.sbk-card__link-icon) {
+    display: none;
+  }
+
+  /* Archival keeps its rules and mounts, drops paper, folders and shadow. */
+  :where([data-sbk-presentation="archival"] .sbk-card__frame)::before {
+    display: none;
+  }
+
+  :where([data-sbk-presentation="archival"] .sbk-card__frame)::after {
+    border: 1px solid #000;
+    background: none;
+    box-shadow: none;
+  }
+
+  :where([data-sbk-presentation="archival"] .sbk-card__media) {
+    background: none;
+    box-shadow: none;
+  }
+
+  :where([data-sbk-presentation="archival"] .sbk-card__media)::before,
+  :where([data-sbk-presentation="archival"] .sbk-card__media)::after {
+    background: #000;
+  }
+}
