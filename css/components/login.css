@@ -59,7 +59,7 @@
   box-shadow: none;
 }
 .pico .openid-connect-login-form input[type="submit"]:is(:hover, :focus-visible) {
-  color: var(--kn-accent-hover);
+  color: var(--kn-accent-text-hover);
   border-color: var(--kn-accent);
   background: color-mix(in sRGB, var(--kn-brass) 10%, transparent);
 }
@@ -248,7 +248,7 @@
 }
 .pico .magic-login-code-form__other input[type="submit"]:is(:hover, :focus-visible) {
   transform: none;
-  color: var(--kn-accent-hover);
+  color: var(--kn-accent-text-hover);
   border-color: var(--kn-accent);
   background: color-mix(in sRGB, var(--kn-brass) 10%, transparent);
 }

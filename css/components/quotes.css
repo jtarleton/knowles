@@ -7,8 +7,8 @@
  *                           attribution in small caps (<footer><cite>).
  *   blockquote.pull-quote – centered display quote between gilt rules.
  *   aside.callout         – marginal note with a small-caps label.
- *                           Variants: --note (brass, default), --tip (hunter),
- *                           --warning (oxblood).
+ *                           Variants: --note (brass, default), --info
+ *                           (navy), --tip (hunter), --warning (oxblood).
  *
  *   <blockquote>
  *     <p>…</p>
@@ -87,19 +87,21 @@
   text-align: center;
   border: 0;
   border-radius: 0;
-  background: none;
+  border-bottom: 1px solid var(--kn-rule-strong);
+  /* The top rule is two hairlines with a gap for the quote mark, so it
+     needs no knock-out color and works on a card as well as the page. */
+  background:
+    linear-gradient(90deg, transparent, var(--kn-rule-strong) 30%) left top / calc(50% - 1.75rem) 1px no-repeat,
+    linear-gradient(270deg, transparent, var(--kn-rule-strong) 30%) right top / calc(50% - 1.75rem) 1px no-repeat;
   box-shadow: none;
   font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
   line-height: 1.4;
-  border-block: 1px solid var(--kn-rule-strong);
 }
 .pico blockquote.pull-quote::before {
-  top: -1.9rem;
+  top: -1.3rem;
   left: 50%;
-  padding: 0 0.6rem;
   transform: translateX(-50%);
   opacity: 1;
-  background: var(--kn-bg);
   font-size: 3.2rem;
 }
 
@@ -149,13 +151,17 @@
   content: "☞";
 }
 .pico .callout--warning {
-  --kn-callout-ink: var(--kn-oxblood-light);
+  --kn-callout-ink: var(--kn-danger);
   --kn-callout-label: var(--kn-danger);
 }
 .pico .callout--warning .callout__title::before {
   content: "✠";
 }
-:root[data-theme="light"] .pico .callout--warning,
-.surface-parchment .callout--warning {
-  --kn-callout-ink: var(--kn-oxblood);
+/* Info: navy bookcloth, an ink-blue reference mark. */
+.pico .callout--info {
+  --kn-callout-ink: var(--kn-info);
+  --kn-callout-label: var(--kn-info);
+}
+.pico .callout--info .callout__title::before {
+  content: "\203B";
 }

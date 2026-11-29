@@ -59,12 +59,42 @@
   }
 }
 
-/* Header: small-caps eyebrow over a Fraunces title, gilt hairline beneath. */
-.pico .search-modal__header {
+/* The panel is a library catalogue card: a tooled keyline inside the
+   edge and a punched hole at the foot, where the drawer rod would run. */
+.pico .search-modal__panel::before,
+.pico .search-modal__panel::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+.pico .search-modal__panel::before {
+  border: 1px solid color-mix(in sRGB, var(--kn-brass) 16%, transparent);
+  border-radius: 1px;
+  inset: 5px;
+}
+.pico .search-modal__panel::after {
+  bottom: 0.7rem;
+  left: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--kn-chrome-gap);
+  box-shadow:
+    inset 0 1px 2px rgb(0, 0, 0, 0.6),
+    0 1px 0 color-mix(in sRGB, var(--kn-bone) 8%, transparent);
+}
+
+/* Header: small-caps eyebrow over a Fraunces title, ruled off with the
+   card's double red line. 0,3,0 beats the card header in cards.css
+   (`.pico :is(article, .card) > header`, 0,2,1), which would bleed it to
+   the panel edges and push the close button out past the corner. */
+.pico .search-modal__panel > .search-modal__header {
   position: relative;
   margin: 0 0 1.1rem;
-  padding: 0 2.5rem 0.85rem 0;
-  border-bottom: 1px solid var(--kn-rule);
+  padding: 0 2.75rem 0.85rem 0;
+  border-bottom: 3px double color-mix(in sRGB, var(--kn-danger) 55%, transparent);
+  border-radius: 0;
   background: none;
 }
 .pico .search-modal__eyebrow {
@@ -84,12 +114,18 @@
   line-height: 1.15;
 }
 
-/* Close: a quiet "×" in the corner that brasses up on hover. Scoped by
- * element + two classes to outrank the kit's button plate (buttons.css). */
+/* Close: a quiet "×" in the corner that brasses up on hover. Its box sits
+   1rem in from the panel's top and right edges (the panel pads 1.5rem and
+   1.75rem), so the hover plate never crosses the border. The cross is
+   Pico's close icon as a mask, centered in the box, so it is optically
+   centered whatever the font. Scoped by element + two classes to outrank
+   the kit's button plate (buttons.css). */
 .pico .search-modal button.search-modal__close {
   position: absolute;
-  top: -0.35rem;
-  right: -0.6rem;
+  top: -0.5rem;
+  right: -0.75rem;
+  display: grid;
+  place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   margin: 0;
@@ -103,28 +139,34 @@
   color: var(--kn-text-muted);
   border: 1px solid transparent;
   border-radius: var(--kn-radius);
+  outline: 0;
   background: none;
-  background-image: none;
   box-shadow: none;
   text-shadow: none;
 }
 .pico .search-modal button.search-modal__close::before {
-  content: "\00d7";
-  font-family: var(--kn-font-display);
-  font-size: 1.7rem;
-  font-weight: 400;
-  line-height: 1;
+  width: 1rem;
+  height: 1rem;
+  content: "";
+  background: currentColor;
+  -webkit-mask: var(--pico-icon-close) center / contain no-repeat;
+  mask: var(--pico-icon-close) center / contain no-repeat;
 }
 .pico .search-modal button.search-modal__close:is(:hover, :focus-visible, :active) {
   transform: none;
-  color: var(--kn-accent-hover);
+  color: var(--kn-accent-text-hover);
   border-color: var(--kn-rule);
   background: color-mix(in sRGB, var(--kn-brass) 8%, transparent);
   box-shadow: none;
 }
+.pico .search-modal button.search-modal__close:focus-visible {
+  outline: 2px solid var(--kn-focus);
+  outline-offset: 2px;
+}
 
 .pico .search-modal__hint {
   margin: 0.85rem 0 0;
+  padding-bottom: 0.35rem;
   text-align: right;
   color: var(--kn-text-muted);
   font-size: 0.82rem;
@@ -281,7 +323,7 @@
   font-family: var(--kn-font-display);
   font-variation-settings: var(--kn-fraunces-text);
   font-size: 1.3rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.25;
 }
 .pico .view-search .search-result__title a {
@@ -290,7 +332,7 @@
 }
 .pico .view-search .search-result__title a:is(:hover, :focus-visible) {
   text-decoration: underline;
-  color: var(--kn-accent-hover);
+  color: var(--kn-accent-text-hover);
   text-decoration-color: var(--kn-rule-strong);
 }
 .pico .view-search .search-result__meta {

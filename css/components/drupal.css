@@ -14,7 +14,7 @@
   margin-bottom: 1.5rem;
 }
 .pico .messages {
-  --kn-msg-ink: var(--kn-hunter-light);
+  --kn-msg-ink: var(--kn-success);
 
   display: grid;
   grid-template-columns: auto 1fr;
@@ -51,27 +51,17 @@
   margin-bottom: 0;
 }
 .pico .messages--warning {
-  --kn-msg-ink: var(--kn-brass);
+  --kn-msg-ink: var(--kn-accent-text);
 }
 .pico .messages--warning::before {
   content: "!";
 }
 .pico .messages--error {
-  --kn-msg-ink: var(--kn-oxblood-light);
+  --kn-msg-ink: var(--kn-danger);
 }
 .pico .messages--error::before {
   content: "✕";
 }
-:root[data-theme="light"] .pico .messages--status {
-  --kn-msg-ink: var(--kn-hunter);
-}
-:root[data-theme="light"] .pico .messages--error {
-  --kn-msg-ink: var(--kn-oxblood-ink);
-}
-:root[data-theme="light"] .pico .messages--warning {
-  --kn-msg-ink: var(--kn-brass-ink);
-}
-
 /* -------------------------------------------------------------------------
  * Local task tabs (ul.tabs, templates/navigation/menu-local-tasks.html.twig)
  * Primary: a sunken leather rail; the current tab is a raised plate with a
@@ -158,7 +148,7 @@
   inset: auto 1.05rem 0.3rem;
 }
 .pico ul.tabs a:hover {
-  --pico-color: var(--kn-accent-hover);
+  --pico-color: var(--kn-accent-text-hover);
 }
 .pico ul.tabs a:hover::after {
   transform: scaleX(1);
@@ -167,7 +157,7 @@
   outline: none;
   box-shadow:
     0 0 0 2px var(--kn-bg),
-    0 0 0 3px var(--kn-brass-bright);
+    0 0 0 3px var(--kn-focus);
 }
 
 /* The current tab: a raised plate, brass along its foot. */
@@ -309,7 +299,7 @@
   --pico-color: var(--kn-lampblack);
 
   border-color: color-mix(in sRGB, var(--kn-brass) 70%, black);
-  background: radial-gradient(circle at 35% 30%, color-mix(in sRGB, var(--kn-brass) 60%, white), var(--kn-brass) 50%, color-mix(in sRGB, var(--kn-brass) 85%, black));
+  background: var(--kn-brass-boss);
   box-shadow: 0 1px 2px rgb(0, 0, 0, 0.4);
 }
 .pico :is(.pager__item--first, .pager__item--previous, .pager__item--next, .pager__item--last) a {

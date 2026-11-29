@@ -52,6 +52,9 @@
   --kn-oxblood-deep: #4a2224;
   --kn-oxblood-ink: #6e1f23; /* oxblood readable on parchment */
   --kn-oxblood-light: #d98a86; /* oxblood readable on espresso */
+  --kn-navy: #2b3a4c; /* bookcloth navy / iron-gall ink */
+  --kn-navy-deep: #1c2735;
+  --kn-navy-light: #9fb3cc; /* navy readable on espresso (8.2:1) */
 
   /* Inks */
   --kn-lampblack: #22201f; /* body text on light */
@@ -63,20 +66,24 @@
   --kn-font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", palatino, georgia, serif;
   --kn-font-body: "Lora", "Iowan Old Style", "Palatino Linotype", palatino, georgia, serif;
   --kn-font-mono: ui-monospace, "SFMono-Regular", menlo, consolas, "Liberation Mono", monospace;
-  /* Reading-content sans, scoped to .site-main only (layout.css) — header
-     and footer keep the Fraunces/Lora pair above. Native system UI stack
-     rather than the requested "Lucida Grande", Tahoma, Verdana, Arial:
-     Lucida Grande was macOS-only pre-2014 and Tahoma/Verdana are old
-     Windows-only fallbacks, so that chain still ends up on a generic
-     `sans-serif` (whatever the OS defaults to, often serif-ish on Linux)
-     for most non-Mac/Windows visitors. This is the modern equivalent —
-     each OS's actual system UI sans, same "fast, native, no serif
-     flourish" intent, with a real sans at the end of the chain instead. */
+  /* Optional running-text sans (the "Main content font" setting), the
+     native UI face of each OS. Headings and labels never use it. */
   --kn-font-sans: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
   /* Fraunces "SOFT" (0–100) rounds the terminals; "WONK" swaps in the
      leaning, hand-inked alternates. Display sizes get both. */
   --kn-fraunces-display: "SOFT" 50, "WONK" 1;
   --kn-fraunces-text: "SOFT" 30, "WONK" 0;
+
+  /* Brass finishes, shared by every metal fitting: a domed boss (pins,
+     pager, nav-grid icons, switch thumb) and a flat plate (photo corners). */
+  --kn-brass-boss: radial-gradient(circle at 35% 30%, color-mix(in sRGB, var(--kn-brass) 60%, white), var(--kn-brass) 48%, color-mix(in sRGB, var(--kn-brass) 72%, black) 100%);
+  /* Leathers, shared by buttons, the file picker and book dyes. */
+  --kn-leather-hunter: var(--kn-grain-leather), linear-gradient(180deg, #4a6352 0%, var(--kn-hunter) 55%, #2e4035 100%);
+  --kn-leather-oxblood: var(--kn-grain-leather), linear-gradient(180deg, #74393b 0%, var(--kn-oxblood) 55%, #472123 100%);
+
+  /* Ornament masks (painted with background-color through mask-image). */
+  --kn-gilt-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 9' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f'%3E%3Cstop offset='0' stop-opacity='1'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4.5 0L9 4.5 4.5 9 0 4.5z'/%3E%3Crect x='13' y='4' width='131' height='1' fill='url(%23f)'/%3E%3C/svg%3E");
+  --kn-brass-plate: linear-gradient(135deg, color-mix(in sRGB, var(--kn-brass) 60%, white), var(--kn-brass) 45%, color-mix(in sRGB, var(--kn-brass) 70%, black));
 
   /* Shape & motion */
   --kn-radius: 3px; /* barely-there: bookbinding, not bubbles */
@@ -153,6 +160,32 @@
   --kn-grain: var(--kn-grain-leather);
   --kn-grain-opacity: 0.55;
   --kn-icon-stroke: rgb(197, 160, 89); /* brass for Pico's SVG icons */
+  --kn-accent-text-hover: var(--kn-brass-bright); /* link/label ink on hover */
+  --kn-focus: var(--kn-brass); /* focus rings: 3:1 or better on the ground */
+  --kn-info: var(--kn-navy-light);
+  --kn-page-light: radial-gradient(ellipse 90% 60% at 50% -10%, color-mix(in sRGB, var(--kn-brass) 9%, transparent), transparent 70%), radial-gradient(ellipse 120% 80% at 50% 120%, rgb(0, 0, 0, 0.35), transparent 60%);
+  --kn-ledger-margin: rgb(154, 60, 62, 0.45);
+  --kn-ledger-rule: var(--kn-rule-faint);
+
+  /* Chrome: the header and footer panels. */
+  --kn-chrome-ink: var(--kn-bone);
+  --kn-chrome-ink-muted: var(--kn-bone-muted);
+  --kn-chrome-heading: #f1e8d8;
+  --kn-chrome-accent: var(--kn-brass-bright);
+  --kn-chrome-metal: var(--kn-brass);
+  --kn-chrome-gap: #1c1612; /* the dark between a ring and its fitting */
+  --kn-chrome-drop: rgb(0, 0, 0, 0.6);
+  --kn-chrome-glint: rgb(255, 236, 200, 0.08);
+  --kn-chrome-edge: rgb(0, 0, 0, 0.6);
+  --kn-chrome-header-bg: #18130f;
+  --kn-chrome-header-image: var(--kn-grain-leather), repeating-linear-gradient(90deg, transparent 0 239px, rgb(0, 0, 0, 0.35) 239px 240px, rgb(255, 230, 190, 0.03) 240px 241px), linear-gradient(180deg, #2a221d 0%, #1a1512 100%);
+  --kn-chrome-header-shadow: 0 1px 0 color-mix(in sRGB, var(--kn-brass) 25%, transparent) inset, 0 -1px 0 rgb(0, 0, 0, 0.5) inset;
+  --kn-chrome-shade: #1a1512;
+  --kn-chrome-footer-bg: var(--kn-grain-leather), linear-gradient(180deg, #16120f, #110e0c);
+  --kn-chrome-footer-shadow: 0 1px 0 color-mix(in sRGB, var(--kn-brass) 35%, transparent) inset;
+
+  --kn-logo-dark: block;
+  --kn-logo-light: none;
 
   color-scheme: dark;
 }
@@ -187,6 +220,29 @@
   --kn-grain: var(--kn-grain-paper);
   --kn-grain-opacity: 1;
   --kn-icon-stroke: rgb(122, 90, 30);
+  --kn-accent-text-hover: var(--kn-brass-ink-deep);
+  --kn-focus: var(--kn-brass-ink); /* brass itself is 2.2:1 on parchment */
+  --kn-info: var(--kn-navy);
+  --kn-page-light: radial-gradient(ellipse 100% 70% at 50% 0%, rgb(255, 255, 255, 0.6), transparent 70%), radial-gradient(ellipse 140% 90% at 50% 110%, color-mix(in sRGB, var(--kn-brass-ink) 12%, transparent), transparent 60%);
+  --kn-ledger-margin: rgb(110, 31, 35, 0.35);
+  --kn-ledger-rule: color-mix(in sRGB, var(--kn-hunter) 18%, transparent);
+  --kn-chrome-ink: var(--kn-lampblack);
+  --kn-chrome-ink-muted: var(--kn-lampblack-muted);
+  --kn-chrome-heading: #1a1715;
+  --kn-chrome-accent: var(--kn-brass-ink);
+  --kn-chrome-metal: var(--kn-brass-ink);
+  --kn-chrome-gap: #f1e9d7;
+  --kn-chrome-drop: color-mix(in sRGB, var(--kn-brass-ink) 25%, transparent);
+  --kn-chrome-glint: rgb(255, 255, 255, 0.6);
+  --kn-chrome-edge: color-mix(in sRGB, var(--kn-brass-ink) 22%, transparent);
+  --kn-chrome-header-bg: #faf5ea;
+  --kn-chrome-header-image: var(--kn-grain-paper), repeating-linear-gradient(90deg, transparent 0 239px, color-mix(in sRGB, var(--kn-brass-ink) 10%, transparent) 239px 240px, rgb(255, 255, 255, 0.5) 240px 241px), linear-gradient(180deg, #faf5ea 0%, #f1e9d7 100%);
+  --kn-chrome-header-shadow: 0 1px 0 rgb(255, 255, 255, 0.6) inset, 0 -1px 0 color-mix(in sRGB, var(--kn-brass-ink) 12%, transparent) inset;
+  --kn-chrome-shade: #f1e9d7;
+  --kn-chrome-footer-bg: var(--kn-grain-paper), linear-gradient(180deg, #f4efe3, #ece3cf);
+  --kn-chrome-footer-shadow: 0 1px 0 rgb(255, 255, 255, 0.5) inset;
+  --kn-logo-dark: none;
+  --kn-logo-light: block;
 
   color-scheme: light;
 }
@@ -209,9 +265,6 @@
 @media (prefers-color-scheme: light) {
   :root[data-theme="auto"] {
     --kn-page-bg: var(--kn-parchment);
-  }
-
-  :root[data-theme="auto"] {
     --kn-bg: var(--kn-parchment);
     --kn-surface: #faf7f1;
     --kn-surface-sunken: #fffdf8;
@@ -236,6 +289,29 @@
     --kn-grain: var(--kn-grain-paper);
     --kn-grain-opacity: 1;
     --kn-icon-stroke: rgb(122, 90, 30);
+    --kn-accent-text-hover: var(--kn-brass-ink-deep);
+    --kn-focus: var(--kn-brass-ink); /* brass itself is 2.2:1 on parchment */
+    --kn-info: var(--kn-navy);
+    --kn-page-light: radial-gradient(ellipse 100% 70% at 50% 0%, rgb(255, 255, 255, 0.6), transparent 70%), radial-gradient(ellipse 140% 90% at 50% 110%, color-mix(in sRGB, var(--kn-brass-ink) 12%, transparent), transparent 60%);
+    --kn-ledger-margin: rgb(110, 31, 35, 0.35);
+    --kn-ledger-rule: color-mix(in sRGB, var(--kn-hunter) 18%, transparent);
+    --kn-chrome-ink: var(--kn-lampblack);
+    --kn-chrome-ink-muted: var(--kn-lampblack-muted);
+    --kn-chrome-heading: #1a1715;
+    --kn-chrome-accent: var(--kn-brass-ink);
+    --kn-chrome-metal: var(--kn-brass-ink);
+    --kn-chrome-gap: #f1e9d7;
+    --kn-chrome-drop: color-mix(in sRGB, var(--kn-brass-ink) 25%, transparent);
+    --kn-chrome-glint: rgb(255, 255, 255, 0.6);
+    --kn-chrome-edge: color-mix(in sRGB, var(--kn-brass-ink) 22%, transparent);
+    --kn-chrome-header-bg: #faf5ea;
+    --kn-chrome-header-image: var(--kn-grain-paper), repeating-linear-gradient(90deg, transparent 0 239px, color-mix(in sRGB, var(--kn-brass-ink) 10%, transparent) 239px 240px, rgb(255, 255, 255, 0.5) 240px 241px), linear-gradient(180deg, #faf5ea 0%, #f1e9d7 100%);
+    --kn-chrome-header-shadow: 0 1px 0 rgb(255, 255, 255, 0.6) inset, 0 -1px 0 color-mix(in sRGB, var(--kn-brass-ink) 12%, transparent) inset;
+    --kn-chrome-shade: #f1e9d7;
+    --kn-chrome-footer-bg: var(--kn-grain-paper), linear-gradient(180deg, #f4efe3, #ece3cf);
+    --kn-chrome-footer-shadow: 0 1px 0 rgb(255, 255, 255, 0.5) inset;
+  --kn-logo-dark: none;
+  --kn-logo-light: block;
 
     color-scheme: light;
   }
@@ -286,10 +362,10 @@
   --pico-primary-background: var(--kn-accent);
   --pico-primary-border: var(--kn-accent);
   --pico-primary-underline: var(--kn-rule-strong);
-  --pico-primary-hover: var(--kn-accent-hover);
+  --pico-primary-hover: var(--kn-accent-text-hover);
   --pico-primary-hover-background: var(--kn-accent-hover);
   --pico-primary-hover-border: var(--kn-accent-hover);
-  --pico-primary-hover-underline: var(--kn-accent-hover);
+  --pico-primary-hover-underline: var(--kn-accent-text-hover);
   --pico-primary-focus: color-mix(in sRGB, var(--kn-brass) 45%, transparent);
   --pico-primary-inverse: var(--kn-accent-on);
 

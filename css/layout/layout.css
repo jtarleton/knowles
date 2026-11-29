@@ -34,17 +34,13 @@
  * ---------------------------------------------------------------------- */
 .site-header {
   position: relative;
-  color: var(--kn-bone);
-  border-bottom: 1px solid rgb(0, 0, 0, 0.6);
-  background-color: #18130f;
-  background-image:
-    var(--kn-grain-leather),
-    /* faint vertical panel seams */ repeating-linear-gradient(90deg, transparent 0 239px, rgb(0, 0, 0, 0.35) 239px 240px, rgb(255, 230, 190, 0.03) 240px 241px),
-    linear-gradient(180deg, #2a221d 0%, #1a1512 100%);
+  color: var(--kn-chrome-ink);
+  border-bottom: 1px solid var(--kn-chrome-edge);
+  /* Grain, faint vertical panel seams, then the wood's falloff. */
+  background-color: var(--kn-chrome-header-bg);
+  background-image: var(--kn-chrome-header-image);
   background-repeat: repeat; /* undo Pico's global no-repeat for the grain */
-  box-shadow:
-    0 1px 0 color-mix(in sRGB, var(--kn-brass) 25%, transparent) inset,
-    0 -1px 0 rgb(0, 0, 0, 0.5) inset;
+  box-shadow: var(--kn-chrome-header-shadow);
 }
 
 .site-header-bar {
@@ -92,18 +88,18 @@
     transform var(--kn-duration) var(--kn-ease);
   border-radius: 50%;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--kn-brass) 55%, transparent),
-    0 0 0 4px #1c1612,
-    0 0 0 5px color-mix(in srgb, var(--kn-brass) 30%, transparent),
-    0 4px 10px rgb(0, 0, 0, 0.6);
+    0 0 0 1px color-mix(in sRGB, var(--kn-chrome-metal) 55%, transparent),
+    0 0 0 4px var(--kn-chrome-gap),
+    0 0 0 5px color-mix(in sRGB, var(--kn-chrome-metal) 30%, transparent),
+    0 4px 10px var(--kn-chrome-drop);
 }
 .site-logo--roundel:hover {
   transform: translateY(-1px);
   box-shadow:
     0 0 0 1px var(--kn-brass-bright),
-    0 0 0 4px #1c1612,
-    0 0 0 5px color-mix(in srgb, var(--kn-brass-bright) 50%, transparent),
-    0 4px 12px rgb(0, 0, 0, 0.7);
+    0 0 0 4px var(--kn-chrome-gap),
+    0 0 0 5px color-mix(in sRGB, var(--kn-chrome-metal) 50%, transparent),
+    0 4px 12px var(--kn-chrome-drop);
 }
 @media (min-width: 768px) {
   .site-logo--roundel {
@@ -122,25 +118,13 @@
     transition: none;
   }
 }
-/* Light scheme logo: hidden by default (dark scheme, or auto + OS dark). */
+/* Light scheme logo: only the image for the scheme in use is displayed
+   (--kn-logo-dark / --kn-logo-light come from tokens.css). */
+.site-logo--has-light .site-logo__img--dark {
+  display: var(--kn-logo-dark);
+}
 .site-logo--has-light .site-logo__img--light {
-  display: none;
-}
-:root[data-theme="light"] .site-logo--has-light .site-logo__img--dark,
-:root [data-theme="light"] .site-logo--has-light .site-logo__img--dark {
-  display: none;
-}
-:root[data-theme="light"] .site-logo--has-light .site-logo__img--light,
-:root [data-theme="light"] .site-logo--has-light .site-logo__img--light {
-  display: block;
-}
-@media (prefers-color-scheme: light) {
-  :root[data-theme="auto"] .site-logo--has-light .site-logo__img--dark {
-    display: none;
-  }
-  :root[data-theme="auto"] .site-logo--has-light .site-logo__img--light {
-    display: block;
-  }
+  display: var(--kn-logo-light);
 }
 .site-branding__text {
   display: flex;
@@ -150,7 +134,7 @@
 .pico .site-branding__name {
   text-decoration: none;
   letter-spacing: 0.01em;
-  color: #f1e8d8;
+  color: var(--kn-chrome-heading);
   font-family: var(--kn-font-display);
   font-size: 1.45rem;
   font-weight: 700;
@@ -158,10 +142,10 @@
   font-variation-settings: var(--kn-fraunces-display);
 }
 .pico .site-branding__name:hover {
-  color: var(--kn-brass-bright);
+  color: var(--kn-chrome-accent);
 }
 .site-branding__slogan {
-  color: var(--kn-bone-muted);
+  color: var(--kn-chrome-ink-muted);
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -208,7 +192,7 @@
   list-style: none;
 }
 .pico .site-header nav a {
-  --pico-color: var(--kn-bone);
+  --pico-color: var(--kn-chrome-ink);
 
   position: relative;
   display: block;
@@ -232,7 +216,7 @@
 }
 .pico .site-header nav a:hover,
 .pico .site-header nav a:focus-visible {
-  --pico-color: var(--kn-brass-bright);
+  --pico-color: var(--kn-chrome-accent);
 
   border-color: color-mix(in sRGB, var(--kn-brass) 35%, transparent);
   background: color-mix(in sRGB, var(--kn-brass) 6%, transparent);
@@ -240,12 +224,12 @@
 .pico .site-header nav a:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 2px rgb(0, 0, 0, 0.5),
-    0 0 0 3px var(--kn-brass-bright);
+    0 0 0 2px var(--kn-chrome-gap),
+    0 0 0 3px var(--kn-chrome-accent);
 }
 /* Active trail: a brass plate. */
 .pico .site-header nav a:is(.is-active, [aria-current="page"]) {
-  --pico-color: var(--kn-brass-bright);
+  --pico-color: var(--kn-chrome-accent);
 
   border-color: color-mix(in sRGB, var(--kn-brass) 55%, transparent);
   background: linear-gradient(180deg, color-mix(in sRGB, var(--kn-brass) 16%, transparent), color-mix(in sRGB, var(--kn-brass) 5%, transparent));
@@ -275,23 +259,23 @@
   margin-left: -2px;
   transform: translateY(-50%) rotate(45deg);
   background: var(--kn-brass);
-  box-shadow: 0 0 0 2px #1d1714;
+  box-shadow: 0 0 0 2px var(--kn-chrome-gap);
 }
 .pico .site-header .block-system-menu-blockaccount a {
   font-size: 0.98rem;
 }
 /* Its last link (Log in / Log out) is an engraved brass-edged plate. */
 .pico .site-header .block-system-menu-blockaccount li:last-child a {
-  --pico-color: var(--kn-brass-bright);
+  --pico-color: var(--kn-chrome-accent);
 
   border-color: color-mix(in sRGB, var(--kn-brass) 50%, transparent);
   background: linear-gradient(180deg, color-mix(in sRGB, var(--kn-brass) 12%, transparent), color-mix(in sRGB, var(--kn-brass) 3%, transparent));
   box-shadow:
-    inset 0 1px 0 rgb(255, 236, 200, 0.08),
-    0 1px 2px rgb(0, 0, 0, 0.45);
+    inset 0 1px 0 var(--kn-chrome-glint),
+    0 1px 2px var(--kn-chrome-drop);
 }
 .pico .site-header .block-system-menu-blockaccount li:last-child a:hover {
-  --pico-color: #f1e8d8;
+  --pico-color: var(--kn-chrome-heading);
 
   border-color: var(--kn-brass-bright);
   background: linear-gradient(180deg, color-mix(in sRGB, var(--kn-brass) 24%, transparent), color-mix(in sRGB, var(--kn-brass) 8%, transparent));
@@ -334,7 +318,7 @@
   white-space: nowrap;
   text-decoration: none;
   letter-spacing: 0.1em;
-  color: var(--kn-bone);
+  color: var(--kn-chrome-ink);
   border: 1px solid color-mix(in sRGB, var(--kn-brass) 45%, transparent);
   border-radius: var(--kn-radius);
   font-size: 1.05rem;
@@ -352,25 +336,9 @@
   mask: var(--pico-icon-search) center / contain no-repeat;
 }
 .pico .site-search-button:is(:hover, :focus-visible) {
-  color: var(--kn-brass-bright);
+  color: var(--kn-chrome-accent);
   border-color: var(--kn-brass-bright);
   background: color-mix(in sRGB, var(--kn-brass) 10%, transparent);
-}
-:root[data-theme="light"] .pico .site-search-button,
-:root [data-theme="light"] .pico .site-search-button {
-  color: var(--kn-lampblack);
-}
-:root[data-theme="light"] .pico .site-search-button:is(:hover, :focus-visible),
-:root [data-theme="light"] .pico .site-search-button:is(:hover, :focus-visible) {
-  color: var(--kn-brass-ink);
-}
-@media (prefers-color-scheme: light) {
-  html[data-theme="auto"] .pico .site-search-button {
-    color: var(--kn-lampblack);
-  }
-  html[data-theme="auto"] .pico .site-search-button:is(:hover, :focus-visible) {
-    color: var(--kn-brass-ink);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .pico .site-search-button {
@@ -384,155 +352,7 @@
   background:
     linear-gradient(90deg, transparent, var(--kn-brass) 12%, var(--kn-brass) 88%, transparent) top / 100% 1px no-repeat,
     linear-gradient(90deg, transparent, color-mix(in srgb, var(--kn-brass) 45%, transparent) 18%, color-mix(in srgb, var(--kn-brass) 45%, transparent) 82%, transparent) bottom / 100% 1px no-repeat,
-    linear-gradient(180deg, #1a1512, transparent);
-}
-
-/* -------------------------------------------------------------------------
- * Header & footer, light scheme: data-theme="light" (unconditional) or
- * "auto" + OS light (media-gated), the same pairing as tokens.css. The
- * rules above are the dark default; these re-point the panel backgrounds,
- * ink colors and the logo ring's dark gap at parchment values. Accent
- * tones read on either background, so hover and active states are shared.
- * ---------------------------------------------------------------------- */
-:root[data-theme="light"] .site-header,
-:root [data-theme="light"] .site-header {
-  color: var(--kn-lampblack);
-  border-bottom-color: color-mix(in sRGB, var(--kn-brass-ink) 22%, transparent);
-  background-color: #faf5ea;
-  background-image: var(--kn-grain-paper), repeating-linear-gradient(90deg, transparent 0 239px, color-mix(in srgb, var(--kn-brass-ink) 10%, transparent) 239px 240px, rgb(255, 255, 255, 0.5) 240px 241px), linear-gradient(180deg, #faf5ea 0%, #f1e9d7 100%);
-  box-shadow:
-    0 1px 0 rgb(255, 255, 255, 0.6) inset,
-    0 -1px 0 color-mix(in sRGB, var(--kn-brass-ink) 12%, transparent) inset;
-}
-:root[data-theme="light"] .site-logo--roundel,
-:root [data-theme="light"] .site-logo--roundel {
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--kn-brass-ink) 50%, transparent),
-    0 0 0 4px #f1e9d7,
-    0 0 0 5px color-mix(in srgb, var(--kn-brass-ink) 28%, transparent),
-    0 4px 10px color-mix(in srgb, var(--kn-brass-ink) 25%, transparent);
-}
-:root[data-theme="light"] .site-logo--roundel:hover,
-:root [data-theme="light"] .site-logo--roundel:hover {
-  box-shadow:
-    0 0 0 1px var(--kn-brass-bright),
-    0 0 0 4px #f1e9d7,
-    0 0 0 5px color-mix(in srgb, var(--kn-brass-ink) 40%, transparent),
-    0 4px 12px color-mix(in srgb, var(--kn-brass-ink) 35%, transparent);
-}
-:root[data-theme="light"] .pico .site-branding__name,
-:root [data-theme="light"] .pico .site-branding__name {
-  color: #1a1715;
-}
-:root[data-theme="light"] .site-branding__slogan,
-:root [data-theme="light"] .site-branding__slogan {
-  color: var(--kn-lampblack-muted);
-}
-:root[data-theme="light"] .pico .site-header nav a,
-:root [data-theme="light"] .pico .site-header nav a {
-  --pico-color: var(--kn-lampblack);
-}
-:root[data-theme="light"] .pico .site-header nav a:is(:hover, :focus-visible, .is-active, [aria-current="page"]),
-:root [data-theme="light"] .pico .site-header nav a:is(:hover, :focus-visible, .is-active, [aria-current="page"]),
-:root[data-theme="light"] .pico .site-header .block-system-menu-blockaccount li:last-child a,
-:root [data-theme="light"] .pico .site-header .block-system-menu-blockaccount li:last-child a {
-  --pico-color: var(--kn-brass-ink);
-}
-:root[data-theme="light"] .pico .site-header .block-system-menu-blockaccount li:last-child a,
-:root [data-theme="light"] .pico .site-header .block-system-menu-blockaccount li:last-child a {
-  box-shadow:
-    inset 0 1px 0 rgb(255, 255, 255, 0.6),
-    0 1px 2px color-mix(in sRGB, var(--kn-brass-ink) 18%, transparent);
-}
-:root[data-theme="light"] .pico .site-header .block-system-menu-blockaccount::after,
-:root [data-theme="light"] .pico .site-header .block-system-menu-blockaccount::after {
-  box-shadow: 0 0 0 2px #f6efe0;
-}
-:root[data-theme="light"] .site-main-bar,
-:root [data-theme="light"] .site-main-bar {
-  background:
-    linear-gradient(90deg, transparent, var(--kn-brass) 12%, var(--kn-brass) 88%, transparent) top / 100% 1px no-repeat,
-    linear-gradient(90deg, transparent, color-mix(in srgb, var(--kn-brass) 45%, transparent) 18%, color-mix(in srgb, var(--kn-brass) 45%, transparent) 82%, transparent) bottom / 100% 1px no-repeat,
-    linear-gradient(180deg, #f1e9d7, transparent);
-}
-:root[data-theme="light"] .site-footer,
-:root [data-theme="light"] .site-footer {
-  color: var(--kn-lampblack-muted);
-  border-top-color: color-mix(in sRGB, var(--kn-brass-ink) 22%, transparent);
-  background: var(--kn-grain-paper), linear-gradient(180deg, #f4efe3, #ece3cf);
-  box-shadow: 0 1px 0 rgb(255, 255, 255, 0.5) inset;
-}
-:root[data-theme="light"] .pico .site-footer a,
-:root [data-theme="light"] .pico .site-footer a {
-  --pico-color: var(--kn-lampblack);
-}
-
-/* color_scheme_mode: auto, OS prefers light — the exact same
-   declarations, gated behind the media query instead of applying
-   unconditionally (same 2c pattern as tokens.css: nothing to "turn back
-   off" for OS-dark, since a non-matching media query means the rule
-   never applied in the first place and the dark defaults above, still
-   unconditional and untouched, are all that's in effect). */
-@media (prefers-color-scheme: light) {
-  html[data-theme="auto"] .site-header {
-    color: var(--kn-lampblack);
-    border-bottom-color: color-mix(in sRGB, var(--kn-brass-ink) 22%, transparent);
-    background-color: #faf5ea;
-    background-image: var(--kn-grain-paper), repeating-linear-gradient(90deg, transparent 0 239px, color-mix(in srgb, var(--kn-brass-ink) 10%, transparent) 239px 240px, rgb(255, 255, 255, 0.5) 240px 241px), linear-gradient(180deg, #faf5ea 0%, #f1e9d7 100%);
-    box-shadow:
-      0 1px 0 rgb(255, 255, 255, 0.6) inset,
-      0 -1px 0 color-mix(in sRGB, var(--kn-brass-ink) 12%, transparent) inset;
-  }
-  html[data-theme="auto"] .site-logo--roundel {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--kn-brass-ink) 50%, transparent),
-      0 0 0 4px #f1e9d7,
-      0 0 0 5px color-mix(in srgb, var(--kn-brass-ink) 28%, transparent),
-      0 4px 10px color-mix(in srgb, var(--kn-brass-ink) 25%, transparent);
-  }
-  html[data-theme="auto"] .site-logo--roundel:hover {
-    box-shadow:
-      0 0 0 1px var(--kn-brass-bright),
-      0 0 0 4px #f1e9d7,
-      0 0 0 5px color-mix(in srgb, var(--kn-brass-ink) 40%, transparent),
-      0 4px 12px color-mix(in srgb, var(--kn-brass-ink) 35%, transparent);
-  }
-  html[data-theme="auto"] .pico .site-branding__name {
-    color: #1a1715;
-  }
-  html[data-theme="auto"] .site-branding__slogan {
-    color: var(--kn-lampblack-muted);
-  }
-  html[data-theme="auto"] .pico .site-header nav a {
-    --pico-color: var(--kn-lampblack);
-  }
-  html[data-theme="auto"] .pico .site-header nav a:is(:hover, :focus-visible, .is-active, [aria-current="page"]),
-  html[data-theme="auto"] .pico .site-header .block-system-menu-blockaccount li:last-child a {
-    --pico-color: var(--kn-brass-ink);
-  }
-  html[data-theme="auto"] .pico .site-header .block-system-menu-blockaccount li:last-child a {
-    box-shadow:
-      inset 0 1px 0 rgb(255, 255, 255, 0.6),
-      0 1px 2px color-mix(in sRGB, var(--kn-brass-ink) 18%, transparent);
-  }
-  html[data-theme="auto"] .pico .site-header .block-system-menu-blockaccount::after {
-    box-shadow: 0 0 0 2px #f6efe0;
-  }
-  html[data-theme="auto"] .site-main-bar {
-    background:
-      linear-gradient(90deg, transparent, var(--kn-brass) 12%, var(--kn-brass) 88%, transparent) top / 100% 1px no-repeat,
-      linear-gradient(90deg, transparent, color-mix(in srgb, var(--kn-brass) 45%, transparent) 18%, color-mix(in srgb, var(--kn-brass) 45%, transparent) 82%, transparent) bottom / 100% 1px no-repeat,
-      linear-gradient(180deg, #f1e9d7, transparent);
-  }
-  html[data-theme="auto"] .site-footer {
-    color: var(--kn-lampblack-muted);
-    border-top-color: color-mix(in sRGB, var(--kn-brass-ink) 22%, transparent);
-    background: var(--kn-grain-paper), linear-gradient(180deg, #f4efe3, #ece3cf);
-    box-shadow: 0 1px 0 rgb(255, 255, 255, 0.5) inset;
-  }
-  html[data-theme="auto"] .pico .site-footer a {
-    --pico-color: var(--kn-lampblack);
-  }
+    linear-gradient(180deg, var(--kn-chrome-shade), transparent);
 }
 
 /* -------------------------------------------------------------------------
@@ -543,21 +363,20 @@
   width: 100%;
   padding-block: 2.5rem 4rem;
 }
-/* Main content font (the "Main content font" theme setting). The header
-   and footer sit outside <main> and keep the display/body pair.
-   - font-family is set directly because body text inherits the computed
-     value from body (base.css); the tokens are redeclared for component
-     rules that read var(--kn-font-body) or var(--kn-font-display) directly.
-   - --pico-font-size is Pico's master scale, so everything sized off it
-     shrinks together. The var() inside calc() resolves to the inherited
-     value from :root's responsive tiers (tokens.css), so the breakpoint
-     steps still apply, about 6% smaller at each. */
+/* Main content font (the "Main content font" theme setting): sans swaps
+   the running text only. Headings, labels, buttons and small caps name
+   their faces (--kn-font-display, --kn-font-body) and stay serif, so the
+   page keeps its typographic voice. --pico-font-size is Pico's master
+   scale; the var() inside calc() resolves to the inherited responsive tier
+   (tokens.css), so the steps still apply, about 6% smaller at each. */
 .site-main--font-sans {
-  --kn-font-body: var(--kn-font-sans);
-  --kn-font-display: var(--kn-font-sans);
   --pico-font-size: calc(var(--pico-font-size) * 0.94);
 
   font-family: var(--kn-font-sans);
+}
+/* Labels and small caps that inherit their face rather than naming it. */
+.site-main--font-sans :where(.node__meta, .field__label, .card__kicker, .view-header, .search-result__meta, .nav-grid__desc, .kn-terms__label, figcaption, caption, dt, small, .description) {
+  font-family: var(--kn-font-body);
 }
 .site-main:focus {
   outline: none;
@@ -582,9 +401,21 @@
   max-width: var(--kn-measure);
 }
 
-/* Page title block */
+/* Page title: a short gilt rule under it, led by a lozenge, like the
+   tooling under a title on a book's half-title page. */
 .pico .page-title {
   margin-bottom: 1.5rem;
+}
+.pico h1.page-title::after {
+  display: block;
+  width: 9rem;
+  max-width: 40%;
+  height: 9px;
+  margin-top: 0.85rem;
+  content: "";
+  background: var(--kn-accent);
+  -webkit-mask: var(--kn-gilt-rule) left center / 100% 100% no-repeat;
+  mask: var(--kn-gilt-rule) left center / 100% 100% no-repeat;
 }
 
 /* Sidebar blocks sit on tobacco leather with a brass-ruled heading. */
@@ -622,7 +453,7 @@
   display: grid;
   grid-template-rows: auto auto;
   grid-template-columns: auto 1fr;
-  align-items: center;
+  align-content: center;
   padding: 1rem 1.1rem;
   column-gap: 0.9rem;
   transition:
@@ -658,7 +489,7 @@
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in sRGB, var(--kn-brass) 60%, white), var(--kn-brass) 45%, color-mix(in sRGB, var(--kn-brass) 70%, black) 100%);
+  background: var(--kn-brass-boss);
   box-shadow:
     0 1px 0 rgb(255, 255, 255, 0.25) inset,
     0 2px 4px rgb(0, 0, 0, 0.5);
@@ -673,6 +504,7 @@
   stroke-linejoin: round;
 }
 .nav-grid__label {
+  align-self: end;
   color: var(--kn-heading);
   font-family: var(--kn-font-display);
   font-size: 1.1rem;
@@ -680,7 +512,9 @@
   line-height: 1.2;
 }
 .nav-grid__desc {
+  align-self: start;
   color: var(--kn-text-muted);
+  font-family: var(--kn-font-body);
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -690,10 +524,10 @@
  * ---------------------------------------------------------------------- */
 .site-footer {
   margin-top: auto;
-  color: var(--kn-bone-muted);
-  border-top: 1px solid rgb(0, 0, 0, 0.6);
-  background: var(--kn-grain-leather), linear-gradient(180deg, #16120f, #110e0c);
-  box-shadow: 0 1px 0 color-mix(in sRGB, var(--kn-brass) 35%, transparent) inset;
+  color: var(--kn-chrome-ink-muted);
+  border-top: 1px solid var(--kn-chrome-edge);
+  background: var(--kn-chrome-footer-bg);
+  box-shadow: var(--kn-chrome-footer-shadow);
   font-size: 0.92rem;
 }
 .site-footer__inner {
@@ -723,8 +557,11 @@
   filter: sepia(1) saturate(0.6);
 }
 .site-footer__theme-name {
-  color: var(--kn-brass);
+  color: var(--kn-chrome-accent);
   font-family: var(--kn-font-display);
+}
+.pico .site-footer .site-footer__theme-name a {
+  --pico-color: var(--kn-chrome-accent);
 }
 
 .site-footer__links {
@@ -735,7 +572,7 @@
 .pico .site-footer__col-heading,
 .pico .site-footer__link-col h2 {
   --pico-font-size: 0.95rem;
-  --pico-color: var(--kn-brass);
+  --pico-color: var(--kn-chrome-accent);
 
   margin-bottom: 0.75rem;
   padding-bottom: 0.4rem;
@@ -754,13 +591,13 @@
   list-style: none;
 }
 .pico .site-footer a {
-  --pico-color: var(--kn-bone);
+  --pico-color: var(--kn-chrome-ink);
   --pico-underline: transparent;
 
   text-decoration-color: transparent;
 }
 .pico .site-footer a:hover {
-  --pico-color: var(--kn-brass-bright);
+  --pico-color: var(--kn-chrome-accent);
 
   text-decoration-color: currentColor;
 }
@@ -772,7 +609,7 @@
   gap: 0.5rem 1.5rem;
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgb(227, 222, 216, 0.08);
+  border-top: 1px solid var(--kn-rule-faint);
   font-size: 0.85rem;
 }
 

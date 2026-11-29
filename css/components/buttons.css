@@ -83,14 +83,14 @@
   box-shadow:
     inset 0 1px 0 var(--kn-btn-glint),
     0 0 0 2px var(--kn-bg),
-    0 0 0 4px var(--kn-brass-bright),
+    0 0 0 4px var(--kn-focus),
     var(--kn-btn-lift-hover);
 }
 
 /* ---- Secondary: hunter-green leather ---------------------------------- */
 .pico :is(button, input:is([type="submit"], [type="button"]), [role="button"], .button):is(.secondary, .button--secondary),
 .pico input[type="reset"] {
-  --kn-btn-face: var(--kn-grain-leather), linear-gradient(180deg, #4a6352 0%, var(--kn-hunter) 55%, #2e4035 100%);
+  --kn-btn-face: var(--kn-leather-hunter);
   --kn-btn-face-hover: var(--kn-grain-leather), linear-gradient(180deg, #52705c 0%, #405848 55%, #33473a 100%);
   --kn-btn-edge: #1f2c23;
   --kn-btn-ink: #efe8dc;
@@ -101,7 +101,7 @@
 
 /* ---- Contrast / danger: oxblood leather ------------------------------- */
 .pico :is(button, input:is([type="submit"], [type="button"]), [role="button"], .button):is(.contrast, .button--danger) {
-  --kn-btn-face: var(--kn-grain-leather), linear-gradient(180deg, #74393b 0%, var(--kn-oxblood) 55%, #472123 100%);
+  --kn-btn-face: var(--kn-leather-oxblood);
   --kn-btn-face-hover: var(--kn-grain-leather), linear-gradient(180deg, #82403f 0%, #683234 55%, #512628 100%);
   --kn-btn-edge: #2e1415;
   --kn-btn-ink: #f3e6de;
@@ -124,11 +124,7 @@
 }
 .pico :is(button, input:is([type="submit"], [type="button"]), [role="button"], .button):is(.outline, .button--outline):is(:hover, :focus-visible) {
   --kn-btn-edge: var(--kn-accent);
-  --kn-btn-ink: var(--kn-accent-hover);
-}
-:root[data-theme="light"] .pico :is(button, [role="button"], .button):is(.outline, .button--outline):is(:hover, :focus-visible),
-.surface-parchment :is(button, [role="button"], .button):is(.outline, .button--outline):is(:hover, :focus-visible) {
-  --kn-btn-ink: var(--kn-brass-ink-deep);
+  --kn-btn-ink: var(--kn-accent-text-hover);
 }
 /* Outline variants of the leathers keep their dye color in the line. */
 .pico :is(button, [role="button"], .button).outline.secondary {

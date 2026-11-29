@@ -20,7 +20,7 @@ body {
   margin: 0;
   color: var(--kn-text);
   background-color: var(--kn-bg);
-  background-image: var(--kn-grain), radial-gradient(ellipse 90% 60% at 50% -10%, color-mix(in sRGB, var(--kn-brass) 9%, transparent), transparent 70%), radial-gradient(ellipse 120% 80% at 50% 120%, rgb(0, 0, 0, 0.35), transparent 60%);
+  background-image: var(--kn-grain), var(--kn-page-light);
   /* Pico sets `background-repeat: no-repeat` on every element; the grain
      tile has to repeat, and the gradients are full-size anyway. */
   background-repeat: repeat;
@@ -28,19 +28,6 @@ body {
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-}
-
-:root[data-theme="light"] body {
-  background-image: var(--kn-grain), radial-gradient(ellipse 100% 70% at 50% 0%, rgb(255, 255, 255, 0.6), transparent 70%), radial-gradient(ellipse 140% 90% at 50% 110%, color-mix(in sRGB, var(--kn-brass-ink) 12%, transparent), transparent 60%);
-}
-/* color_scheme_mode: auto, OS prefers light — same tuned overlay as the
-   explicit-light rule above (the un-tuned default a few lines up would
-   still resolve correctly via --kn-grain/--kn-bg alone, just with a
-   highlight/shadow gradient shaped for the dark scheme instead). */
-@media (prefers-color-scheme: light) {
-  html[data-theme="auto"] body {
-    background-image: var(--kn-grain), radial-gradient(ellipse 100% 70% at 50% 0%, rgb(255, 255, 255, 0.6), transparent 70%), radial-gradient(ellipse 140% 90% at 50% 110%, color-mix(in sRGB, var(--kn-brass-ink) 12%, transparent), transparent 60%);
-  }
 }
 
 ::selection {
@@ -150,10 +137,11 @@ body {
   text-decoration-thickness: 1.5px;
 }
 
-/* Keyboard focus: a brass ring offset from the element, like a gilt border. */
+/* Keyboard focus: a brass ring offset from the element, like a gilt border.
+   --kn-focus darkens to brass ink on parchment, where brass is 2.2:1. */
 .pico :focus-visible {
   border-radius: 1px;
-  outline: 2px solid var(--kn-accent);
+  outline: 2px solid var(--kn-focus);
   outline-offset: 3px;
 }
 
@@ -161,28 +149,28 @@ body {
  * Rules – a gilt hairline with a centered fleuron.
  * ---------------------------------------------------------------------- */
 .pico hr {
+  --kn-hr-gap: 1.4rem;
+
   position: relative;
   overflow: visible;
   height: 1px;
   margin: calc(var(--pico-typography-spacing-vertical) * 2) 0;
   border: 0;
-  background: linear-gradient(90deg, transparent, var(--kn-rule-strong) 20%, var(--kn-rule-strong) 80%, transparent);
+  /* Two hairlines with a gap for the fleuron, so the rule needs no
+     knock-out color and sits on any surface: page, card, fieldset. */
+  background:
+    linear-gradient(90deg, transparent, var(--kn-rule-strong) 40%) left / calc(50% - var(--kn-hr-gap)) 1px no-repeat,
+    linear-gradient(270deg, transparent, var(--kn-rule-strong) 40%) right / calc(50% - var(--kn-hr-gap)) 1px no-repeat;
 }
 .pico hr::after {
   position: absolute;
   top: 50%;
   left: 50%;
-  padding: 0 0.75rem;
   content: "❦";
   transform: translate(-50%, -52%);
   color: var(--kn-accent-text);
-  background: var(--kn-bg);
   font-size: 1rem;
   line-height: 1;
-}
-/* On cards the rule's knock-out must match the card surface. */
-.pico :is(article, .card) hr::after {
-  background: var(--pico-card-background-color);
 }
 
 /* -------------------------------------------------------------------------
@@ -255,5 +243,77 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Print: black ink on white paper. The lamplight, grain and leather stay
+ * on screen; the furniture (menus, search, footer columns) stays home.
+ * ---------------------------------------------------------------------- */
+@media print {
+  :root:root,
+  :root [data-theme],
+  :root :is(.surface-parchment, .card--note, .form--parchment) {
+    --kn-bg: #fff;
+    --kn-page-bg: #fff;
+    --kn-surface: #fff;
+    --kn-surface-sunken: #fff;
+    --kn-surface-raised: #fff;
+    --kn-text: #000;
+    --kn-text-muted: #444;
+    --kn-heading: #000;
+    --kn-accent-text: #000;
+    --kn-rule: #999;
+    --kn-rule-strong: #666;
+    --kn-rule-faint: #ccc;
+    --kn-grain: none;
+    --kn-page-light: none;
+    --kn-shadow-sm: none;
+    --kn-shadow-md: none;
+    --kn-shadow-lg: none;
+    --kn-inset: none;
+    --kn-chrome-ink: #000;
+    --kn-chrome-ink-muted: #444;
+    --kn-chrome-heading: #000;
+    --kn-chrome-accent: #000;
+    --kn-chrome-edge: #999;
+    --kn-chrome-header-bg: #fff;
+    --kn-chrome-header-image: none;
+    --kn-chrome-header-shadow: none;
+    --kn-chrome-footer-bg: none;
+    --kn-chrome-footer-shadow: none;
+
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .site-header nav,
+  .site-search-button,
+  .search-modal,
+  .site-main-bar,
+  .site-main__sidebar,
+  .site-footer__links,
+  .skip-link,
+  .pico ul.tabs,
+  .pico .breadcrumb {
+    display: none !important;
+  }
+
+  /* Print the address of links in running text. */
+  .pico :is(.text-content, .node__content) a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  .pico :is(pre, blockquote, figure, img, table) {
+    break-inside: avoid;
+  }
+
+  .pico :is(h1, h2, h3, h4) {
+    break-after: avoid;
   }
 }

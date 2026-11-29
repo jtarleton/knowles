@@ -81,7 +81,7 @@
 }
 
 .pico .kn-presentation .kn-presentation__input:focus-visible + label.kn-presentation__label {
-  outline: 2px solid var(--kn-accent);
+  outline: 2px solid var(--kn-focus);
   outline-offset: 2px;
 }
 

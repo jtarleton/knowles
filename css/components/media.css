@@ -146,7 +146,7 @@
   width: 1.4rem;
   height: 1.4rem;
   content: "";
-  background: linear-gradient(135deg, color-mix(in sRGB, var(--kn-brass) 60%, white), var(--kn-brass) 45%, color-mix(in sRGB, var(--kn-brass) 70%, black));
+  background: var(--kn-brass-plate);
   box-shadow: 0 1px 2px rgb(0, 0, 0, 0.4);
 }
 .pico .frame--cornered::before {
