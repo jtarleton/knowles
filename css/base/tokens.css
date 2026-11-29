@@ -73,6 +73,10 @@
      leaning, hand-inked alternates. Display sizes get both. */
   --kn-fraunces-display: "SOFT" 50, "WONK" 1;
   --kn-fraunces-text: "SOFT" 30, "WONK" 0;
+  /* All-small-caps letters are about half an em tall and sit on the
+     baseline, below the middle of the line box. Moving this much padding
+     from the top of a small-caps label to its bottom centers the letters. */
+  --kn-caps-lift: 0.14em;
 
   /* Brass finishes, shared by every metal fitting: a domed boss (pins,
      pager, nav-grid icons, switch thumb) and a flat plate (photo corners). */

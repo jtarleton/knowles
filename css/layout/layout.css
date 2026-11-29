@@ -197,7 +197,9 @@
   position: relative;
   display: block;
   margin: 0;
-  padding: 0.45rem 0.85rem;
+  /* Small caps sit low in the line box, so the lift moves some top padding
+     to the bottom to center the letters; the total height is unchanged. */
+  padding: calc(0.45rem - var(--kn-caps-lift)) 0.85rem calc(0.45rem + var(--kn-caps-lift));
   transition:
     color var(--kn-duration) var(--kn-ease),
     border-color var(--kn-duration) var(--kn-ease),
@@ -289,7 +291,7 @@
     flex-basis: 100%;
   }
   .pico .site-header nav a {
-    padding: 0.4rem 0.55rem;
+    padding: calc(0.4rem - var(--kn-caps-lift)) 0.55rem calc(0.4rem + var(--kn-caps-lift));
     letter-spacing: 0.07em;
     font-size: 0.98rem;
   }
@@ -310,7 +312,7 @@
 .pico .site-search-button {
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 0.85rem;
+  padding: calc(0.45rem - var(--kn-caps-lift)) 0.85rem calc(0.45rem + var(--kn-caps-lift));
   transition:
     color var(--kn-duration) var(--kn-ease),
     border-color var(--kn-duration) var(--kn-ease),
