@@ -202,7 +202,7 @@ Generic (Scrapbook, neutral fallbacks):
 | `--sbk-arch-font-display` / `-label` / `-note` | `inherit` | Fraunces, all three |
 | `--sbk-arch-pad`, `-label-inset`, `-tab-height`, `-measure`, `-grid-gap` | `1.25rem`, `0.75rem`, `0.8rem`, `62ch`, `2.5rem 2rem` | unchanged |
 | `--sbk-arch-tilt`, `-shift-x`, `-shift-y` | set by position | unchanged |
-| `--sbk-presentation-*` (border, bg, color, active-bg, active-color, focus, radius, legend-color) | greys | `--kn-rule-strong`, `--kn-surface-sunken`, `--kn-accent`, `--kn-accent-on` |
+| `--sbk-presentation-*` (border, bg, color, active-bg, active-color, focus, radius, legend-color) | grays | `--kn-rule-strong`, `--kn-surface-sunken`, `--kn-accent`, `--kn-accent-on` |
 
 ## 7. Behavior
 
