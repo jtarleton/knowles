@@ -229,7 +229,7 @@ function knowles_custom_colors_css(): string {
   if ($colors === knowles_default_colors()) {
     return '';
   }
-  $mix = static fn (string $color, int $percent, string $with): string => "color-mix(in srgb, $color $percent%, $with)";
+  $mix = static fn (string $color, int $percent, string $with): string => "color-mix(in sRGB, $color $percent%, $with)";
   $tokens = [
     '--kn-brass' => $colors['accent'],
     '--kn-brass-bright' => $mix($colors['accent'], 75, 'white'),
