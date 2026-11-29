@@ -19,13 +19,7 @@
  * 1. Default: the desk-blotter card from cards.css.
  * ---------------------------------------------------------------------- */
 .pico .sbk-card {
-  --sbk-card-bg:
-    var(--kn-grain) repeat,
-    linear-gradient(
-      180deg,
-      color-mix(in sRGB, var(--kn-surface-raised) 60%, var(--kn-surface)),
-      var(--kn-surface)
-    );
+  --sbk-card-bg: var(--kn-grain) repeat, linear-gradient(180deg, color-mix(in sRGB, var(--kn-surface-raised) 60%, var(--kn-surface)), var(--kn-surface));
   --sbk-card-color: var(--kn-heading);
   --sbk-card-muted-color: var(--kn-text-muted);
   --sbk-card-border: 1px solid var(--kn-rule);
@@ -105,30 +99,14 @@
   --sbk-arch-note-ink: var(--kn-brass-ink-deep);
   --sbk-arch-focus: var(--kn-brass-ink); /* brass itself is 2.2:1 on paper */
   --sbk-arch-rule: color-mix(in sRGB, var(--kn-brass-ink) 35%, transparent);
-  --sbk-arch-rule-strong: color-mix(
-    in sRGB,
-    var(--kn-brass-ink) 65%,
-    transparent
-  );
+  --sbk-arch-rule-strong: color-mix(in sRGB, var(--kn-brass-ink) 65%, transparent);
   --sbk-arch-mount: #f8f4ec;
-  --sbk-arch-mount-shadow:
-    inset 0 0 0 4px #f4efe6,
-    inset 0 0 0 5px color-mix(in sRGB, var(--kn-brass-ink) 55%, transparent),
-    inset 0 0 30px rgb(120, 85, 40, 0.16);
+  --sbk-arch-mount-shadow: inset 0 0 0 4px #f4efe6, inset 0 0 0 5px color-mix(in sRGB, var(--kn-brass-ink) 55%, transparent), inset 0 0 30px rgb(120, 85, 40, 0.16);
   --sbk-arch-print: #fffdf8;
   --sbk-arch-stub: color-mix(in sRGB, var(--kn-brass) 8%, transparent);
-  --sbk-arch-corner: linear-gradient(
-    135deg,
-    color-mix(in sRGB, var(--kn-brass) 60%, white),
-    var(--kn-brass) 45%,
-    color-mix(in sRGB, var(--kn-brass) 70%, black)
-  );
-  --sbk-arch-shadow:
-    0 1px 1px rgb(60, 40, 20, 0.15),
-    0 14px 26px -14px rgb(var(--kn-shadow-color) / 0.75);
-  --sbk-arch-shadow-raised:
-    0 1px 1px rgb(60, 40, 20, 0.15),
-    0 22px 36px -16px rgb(var(--kn-shadow-color) / 0.85);
+  --sbk-arch-corner: linear-gradient(135deg, color-mix(in sRGB, var(--kn-brass) 60%, white), var(--kn-brass) 45%, color-mix(in sRGB, var(--kn-brass) 70%, black));
+  --sbk-arch-shadow: 0 1px 1px rgb(60, 40, 20, 0.15), 0 14px 26px -14px rgb(var(--kn-shadow-color) / 0.75);
+  --sbk-arch-shadow-raised: 0 1px 1px rgb(60, 40, 20, 0.15), 0 22px 36px -16px rgb(var(--kn-shadow-color) / 0.85);
   --sbk-arch-font-display: var(--kn-font-display);
   --sbk-arch-font-label: var(--kn-font-display);
   --sbk-arch-font-note: var(--kn-font-display);
@@ -143,11 +121,7 @@
   --pico-muted-color: var(--kn-lampblack-muted);
   --pico-primary: var(--kn-brass-ink);
   --pico-primary-hover: var(--kn-brass-ink-deep);
-  --pico-primary-underline: color-mix(
-    in sRGB,
-    var(--kn-brass-ink) 55%,
-    transparent
-  );
+  --pico-primary-underline: color-mix(in sRGB, var(--kn-brass-ink) 55%, transparent);
   --pico-primary-hover-underline: var(--kn-brass-ink-deep);
   --kn-text: var(--kn-lampblack);
   --kn-text-muted: var(--kn-lampblack-muted);
@@ -191,23 +165,17 @@
 /* Folders in the three leather dyes of .card--book, by position. */
 .pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 1),
 .pico .sbk-grid[data-sbk-presentation="archival"] > :nth-child(3n + 1) {
-  --sbk-arch-backing:
-    var(--kn-grain-leather) repeat,
-    linear-gradient(160deg, #4f6857, var(--kn-hunter) 55%, #1f2c23);
+  --sbk-arch-backing: var(--kn-grain-leather) repeat, linear-gradient(160deg, #4f6857, var(--kn-hunter) 55%, #1f2c23);
 }
 
 .pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n + 2),
 .pico .sbk-grid[data-sbk-presentation="archival"] > :nth-child(3n + 2) {
-  --sbk-arch-backing:
-    var(--kn-grain-leather) repeat,
-    linear-gradient(160deg, #7b3d3f, var(--kn-oxblood) 55%, #3b1b1c);
+  --sbk-arch-backing: var(--kn-grain-leather) repeat, linear-gradient(160deg, #7b3d3f, var(--kn-oxblood) 55%, #3b1b1c);
 }
 
 .pico [data-sbk-presentation="archival"] .sbk-grid > :nth-child(3n),
 .pico .sbk-grid[data-sbk-presentation="archival"] > :nth-child(3n) {
-  --sbk-arch-backing:
-    var(--kn-grain-leather) repeat,
-    linear-gradient(160deg, #614c3c, #4a3a2e 55%, #261d17);
+  --sbk-arch-backing: var(--kn-grain-leather) repeat, linear-gradient(160deg, #614c3c, #4a3a2e 55%, #261d17);
 }
 
 /* Brass photo corners cast a small shadow, like .frame--cornered. */

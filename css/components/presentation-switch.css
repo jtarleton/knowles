@@ -75,27 +75,18 @@
   color: var(--kn-accent-text);
 }
 
-.pico
-  .kn-presentation
-  .kn-presentation__input:checked
-  + label.kn-presentation__label {
+.pico .kn-presentation .kn-presentation__input:checked + label.kn-presentation__label {
   color: var(--kn-accent-on);
   background: var(--kn-accent);
 }
 
-.pico
-  .kn-presentation
-  .kn-presentation__input:focus-visible
-  + label.kn-presentation__label {
+.pico .kn-presentation .kn-presentation__input:focus-visible + label.kn-presentation__label {
   outline: 2px solid var(--kn-accent);
   outline-offset: 2px;
 }
 
 @media (forced-colors: active) {
-  .pico
-    .kn-presentation
-    .kn-presentation__input:checked
-    + label.kn-presentation__label {
+  .pico .kn-presentation .kn-presentation__input:checked + label.kn-presentation__label {
     color: HighlightText;
     background: Highlight;
     forced-color-adjust: none;
