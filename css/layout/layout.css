@@ -466,7 +466,9 @@
   color: var(--kn-text);
   border: 1px solid var(--kn-rule);
   border-radius: var(--kn-radius);
-  background: var(--kn-grain-leather), linear-gradient(180deg, var(--kn-surface-raised), var(--kn-surface));
+  /* The scheme's grain: leather on dark, paper on parchment. */
+  background: var(--kn-grain), linear-gradient(180deg, var(--kn-surface-raised), var(--kn-surface));
+  background-repeat: repeat, no-repeat;
   box-shadow: var(--kn-shadow-md);
 }
 /* Inner gilt line, inset like a tooled leather border. */
