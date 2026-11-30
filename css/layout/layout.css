@@ -490,6 +490,9 @@
   display: grid;
   grid-row: 1 / span 2;
   place-items: center;
+  /* Centered on the label and description together, so every card's
+     circle sits on the card's middle however the description wraps. */
+  align-self: center;
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 50%;
