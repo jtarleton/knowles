@@ -69,19 +69,41 @@ function knowles_preprocess_html_mail(array &$variables): void {
 /**
  * Returns a Knowles theme setting.
  *
+ * Reads the given theme's settings, by default the active theme's, so a
+ * sub-theme's own settings page works. A theme with no value for the key
+ * falls back to Knowles's.
+ *
  * @param string $key
  *   The setting name, with dots for nested keys (for example 'colors.accent').
+ * @param string|null $theme
+ *   The theme whose settings to read, or NULL for the active theme.
  *
  * @return mixed
  *   The setting value, or NULL if it is not set.
  */
-function knowles_setting(string $key): mixed {
-  return DeprecationHelper::backwardsCompatibleCall(
+function knowles_setting(string $key, ?string $theme = NULL): mixed {
+  $theme ??= \Drupal::theme()->getActiveTheme()->getName();
+  $get = static fn (string $name): mixed => DeprecationHelper::backwardsCompatibleCall(
     \Drupal::VERSION,
     '11.3',
-    static fn () => \Drupal::service(ThemeSettingsProvider::class)->getSetting($key, 'knowles'),
-    static fn () => theme_get_setting($key, 'knowles'),
+    static fn () => \Drupal::service(ThemeSettingsProvider::class)->getSetting($key, $name),
+    static fn () => theme_get_setting($key, $name),
   );
+  $value = $get($theme);
+  return $value === NULL && $theme !== 'knowles' ? $get('knowles') : $value;
+}
+
+/**
+ * Returns the cache tags of the settings knowles_setting() reads.
+ *
+ * @return list<string>
+ *   The active theme's settings and, as the fallback, Knowles's.
+ */
+function knowles_settings_cache_tags(): array {
+  return array_values(array_unique([
+    'config:' . \Drupal::theme()->getActiveTheme()->getName() . '.settings',
+    'config:knowles.settings',
+  ]));
 }
 
 /**

@@ -22,7 +22,7 @@ class KnowlesHooks {
    */
   #[Hook('page_attachments_alter')]
   public function pageAttachmentsAlter(array &$attachments): void {
-    $attachments['#cache']['tags'][] = 'config:knowles.settings';
+    $attachments['#cache']['tags'] = [...$attachments['#cache']['tags'] ?? [], ...knowles_settings_cache_tags()];
     $hosts = [
       'https://cdn.jsdelivr.net' => TRUE,
     ];
@@ -93,7 +93,7 @@ class KnowlesHooks {
   #[Hook('preprocess_html')]
   public function preprocessHtml(array &$variables): void {
     $variables['color_scheme'] = knowles_color_scheme();
-    $variables['#cache']['tags'][] = 'config:knowles.settings';
+    $variables['#cache']['tags'] = [...$variables['#cache']['tags'] ?? [], ...knowles_settings_cache_tags()];
   }
 
   /**
@@ -104,7 +104,7 @@ class KnowlesHooks {
     $site = \Drupal::config('system.site');
     $variables['site_name'] = $site->get('name');
     $variables['#cache']['tags'][] = 'config:system.site';
-    $variables['#cache']['tags'][] = 'config:knowles.settings';
+    $variables['#cache']['tags'] = [...$variables['#cache']['tags'] ?? [], ...knowles_settings_cache_tags()];
     $variables['content_font'] = knowles_setting('content_font') === 'serif' ? 'serif' : 'sans';
     // Footer.
     $variables['theme_credit'] = (bool) knowles_setting('theme_credit');
@@ -144,7 +144,7 @@ class KnowlesHooks {
    */
   #[Hook('preprocess_block__system_branding_block')]
   public function preprocessBlockSystemBrandingBlock(array &$variables): void {
-    $variables['#cache']['tags'][] = 'config:knowles.settings';
+    $variables['#cache']['tags'] = [...$variables['#cache']['tags'] ?? [], ...knowles_settings_cache_tags()];
     $variables['logo_style'] = knowles_setting('logo_style') === 'plain' ? 'plain' : 'roundel';
     $variables['site_logo_light'] = NULL;
     $path = trim((string) knowles_setting('logo_light_path'));
@@ -166,7 +166,7 @@ class KnowlesHooks {
     // link text on white. The default palette has a hand-picked shade.
     $colors['accent_ink'] = $colors['accent'] === knowles_default_colors()['accent'] ? '#7a5a1e' : vsprintf('#%02x%02x%02x', array_map(static fn(string $channel): int => (int) round(hexdec($channel) * 0.6), str_split(substr($colors['accent'], 1), 2)));
     $variables['knowles_colors'] = $colors;
-    $variables['#cache']['tags'][] = 'config:knowles.settings';
+    $variables['#cache']['tags'] = [...$variables['#cache']['tags'] ?? [], ...knowles_settings_cache_tags()];
   }
 
 }
