@@ -13,6 +13,8 @@ search_button: true
 search_modal: true
 search_path: /search
 search_label: Search
+search_button_style: plate
+search_button_icon_size: medium
 search_title: 'Search the site'
 footer_copyright: '© @year @site_name. All rights reserved.'
 theme_credit: true

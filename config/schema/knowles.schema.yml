@@ -58,6 +58,16 @@ knowles.settings:
     search_label:
       type: label
       label: 'Search button label'
+    search_button_style:
+      type: string
+      label: 'Search button style'
+      constraints:
+        Choice: [plate, plain, icon]
+    search_button_icon_size:
+      type: string
+      label: 'Search button icon size'
+      constraints:
+        Choice: [small, medium, large]
     search_title:
       type: label
       label: 'Search modal heading'

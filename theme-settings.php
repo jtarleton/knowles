@@ -151,6 +151,32 @@ function knowles_form_system_theme_settings_alter(array &$form, FormStateInterfa
       'visible' => [':input[name="search_button"]' => ['checked' => TRUE]],
     ],
   ];
+  $form['knowles_search']['search_button_style'] = [
+    '#type' => 'radios',
+    '#title' => t('Search button style'),
+    '#options' => [
+      'plate' => t('A bordered plate: magnifier and label'),
+      'plain' => t('Borderless: magnifier and label'),
+      'icon' => t('Borderless magnifier only (the label is kept for screen readers and as a tooltip)'),
+    ],
+    '#default_value' => knowles_setting('search_button_style', $theme) ?: 'plate',
+    '#states' => [
+      'visible' => [':input[name="search_button"]' => ['checked' => TRUE]],
+    ],
+  ];
+  $form['knowles_search']['search_button_icon_size'] = [
+    '#type' => 'radios',
+    '#title' => t('Magnifier size'),
+    '#options' => [
+      'small' => t('Small'),
+      'medium' => t('Medium'),
+      'large' => t('Large'),
+    ],
+    '#default_value' => knowles_setting('search_button_icon_size', $theme) ?: 'medium',
+    '#states' => [
+      'visible' => [':input[name="search_button"]' => ['checked' => TRUE]],
+    ],
+  ];
   $form['knowles_search']['search_path'] = [
     '#type' => 'textfield',
     '#title' => t('Search page path'),

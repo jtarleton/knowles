@@ -310,8 +310,7 @@
 /* Header search button (the "Show a search button in the header" theme
    setting): a brass-edged plate with a magnifier, after the menus. */
 .pico .site-search-button {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   padding: calc(0.45rem - var(--kn-caps-lift)) 0.85rem calc(0.45rem + var(--kn-caps-lift));
   transition:
     color var(--kn-duration) var(--kn-ease),
@@ -326,14 +325,19 @@
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.2;
-  gap: 0.45rem;
   font-variant-caps: all-small-caps;
 }
+/* vertical-align: middle centers the glass on the middle of the lowercase
+   letters (half the x-height above the baseline), which is where small caps
+   sit, rather than on the middle of the line box. */
 .pico .site-search-button::before {
-  width: 1rem;
-  height: 1rem;
+  display: inline-block;
+  width: var(--kn-search-icon, 1rem);
+  height: var(--kn-search-icon, 1rem);
   content: "";
+  vertical-align: middle;
   background: currentColor;
+  margin-inline-end: 0.45rem;
   -webkit-mask: var(--pico-icon-search) center / contain no-repeat;
   mask: var(--pico-icon-search) center / contain no-repeat;
 }
@@ -342,6 +346,31 @@
   border-color: var(--kn-brass-bright);
   background: color-mix(in sRGB, var(--kn-brass) 10%, transparent);
 }
+.pico .site-search-button--icon-small {
+  --kn-search-icon: 0.85rem;
+}
+.pico .site-search-button--icon-large {
+  --kn-search-icon: 1.3rem;
+}
+
+/* Borderless styles: no plate, and the magnifier alone takes the accent
+   on hover. The padding stays, so the target is as large as the plate's. */
+.pico :is(.site-search-button--plain, .site-search-button--icon) {
+  border-color: transparent;
+}
+.pico :is(.site-search-button--plain, .site-search-button--icon):is(:hover, :focus-visible) {
+  border-color: transparent;
+  background: none;
+}
+/* With the word hidden the line box stays, so the magnifier still sits on
+   the middle of the letters of the menu items beside it. */
+.pico .site-search-button--icon {
+  padding-inline: 0.6rem;
+}
+.pico .site-search-button--icon::before {
+  margin-inline-end: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pico .site-search-button {
     transition: none;

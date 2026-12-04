@@ -77,7 +77,9 @@ site name/slogan toggles, the theme adds:
   shown when the light scheme is active.
 
 **Search**
-- **Show a search button in the header**, with a configurable label.
+- **Show a search button in the header**, with a configurable label, a style
+  (a bordered plate, borderless magnifier and label, or the magnifier alone)
+  and a magnifier size.
 - **Search page path**: where the button goes, for example `/search/node`
   (core Search) or `/search` (a Search API view).
 - **Open search in a modal**: the button opens a dialog containing the

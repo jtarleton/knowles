@@ -125,6 +125,10 @@ class KnowlesHooks {
     }
     // Search.
     $variables['search_label'] = knowles_setting('search_label') ?: $this->t('Search');
+    $style = knowles_setting('search_button_style');
+    $variables['search_button_style'] = in_array($style, ['plate', 'plain', 'icon'], TRUE) ? $style : 'plate';
+    $size = knowles_setting('search_button_icon_size');
+    $variables['search_button_icon_size'] = in_array($size, ['small', 'medium', 'large'], TRUE) ? $size : 'medium';
     $variables['search_title'] = knowles_setting('search_title') ?: $this->t('Search');
     $variables['search_url'] = NULL;
     $path = trim((string) knowles_setting('search_path'));

@@ -45,8 +45,8 @@
         </div>
       {% endif %}
       {% if search_button %}
-        <a href="{{ search_url ?: '#site-search' }}" class="site-search-button{{ search_modal ? ' js-search-modal-trigger' }}"{% if search_modal %} aria-haspopup="dialog" aria-controls="site-search"{% endif %}>
-          <span class="site-search-button__label">{{ search_label }}</span>
+        <a href="{{ search_url ?: '#site-search' }}" class="site-search-button site-search-button--{{ search_button_style|default('plate') }} site-search-button--icon-{{ search_button_icon_size|default('medium') }}{{ search_modal ? ' js-search-modal-trigger' }}"{% if search_button_style == 'icon' %} title="{{ search_label }}"{% endif %}{% if search_modal %} aria-haspopup="dialog" aria-controls="site-search"{% endif %}>
+          <span class="site-search-button__label{{ search_button_style == 'icon' ? ' visually-hidden' }}">{{ search_label }}</span>
         </a>
       {% endif %}
     </div>
