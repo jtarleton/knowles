@@ -334,8 +334,8 @@
   display: inline-block;
   width: var(--kn-search-icon, 1rem);
   height: var(--kn-search-icon, 1rem);
-  content: "";
   margin-inline-end: 0.45rem;
+  content: "";
   vertical-align: middle;
   background: currentColor;
   -webkit-mask: var(--pico-icon-search) center / contain no-repeat;
