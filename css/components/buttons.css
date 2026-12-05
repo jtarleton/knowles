@@ -167,7 +167,9 @@
 }
 .pico .form-actions > * {
   width: auto;
-  margin: 0;
+  /* The bottom margin stays Pico's. */
+  margin-block-start: 0;
+  margin-inline: 0;
 }
 /* A plain "Cancel"/"Delete" link inside actions reads as a quiet link. */
 .pico .form-actions a:not(.button) {

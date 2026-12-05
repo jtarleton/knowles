@@ -227,7 +227,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  margin: 0;
+  /* Block only: Pico's nav pulls the list out sideways by the items'
+     padding, which lines the first crumb up with the content below. */
+  margin-block: 0;
   padding: 0;
   list-style: none;
 }
