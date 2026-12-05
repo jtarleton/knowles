@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * The search dialog, opened by the header search button or any
+ * `.js-search-modal-trigger` link (js/search-modal.js).
+ *
+ * Pico's <dialog><article> pattern. `ui-front` makes jQuery UI append
+ * autocomplete lists inside the dialog: a dialog opened with showModal()
+ * sits in the top layer, so a list appended to <body> would render
+ * underneath it.
+ *
+ * Included by page.html.twig when search_modal is on; a sub-theme's page
+ * template can include it too. It must sit inside a `.pico` element. Uses
+ * page.html.twig's variables (see knowles_preprocess_page()).
+ */
+#}
+{{ attach_library('knowles/search-modal') }}
+<dialog id="site-search" class="search-modal ui-front" aria-labelledby="site-search-title">
+  <article class="search-modal__panel">
+    <header class="search-modal__header">
+      <button type="button" class="search-modal__close" aria-label="{{ 'Close'|t }}" data-search-modal-close></button>
+      <p class="search-modal__eyebrow">{{ site_name }}</p>
+      <h2 id="site-search-title" class="search-modal__title">{{ search_title }}</h2>
+    </header>
+    {{ page.search_modal }}
+    <p class="search-modal__hint">{{ 'Press <kbd>Esc</kbd> to close.'|t }}</p>
+  </article>
+</dialog>

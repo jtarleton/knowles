@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * The header bar: the header region (branding and menus), the primary menu
+ * region and the optional search button, then the gilt divider.
+ *
+ * Included by page.html.twig. A sub-theme's page template can include it
+ * too, rather than copying the markup:
+ * @code
+ * {% include '@knowles/includes/knowles-site-header.html.twig' %}
+ * @endcode
+ *
+ * Uses page.html.twig's variables (see knowles_preprocess_page()).
+ */
+#}
+<header class="site-header" role="banner">
+  <div class="site-header-bar container">
+    {{ page.header }}
+    {% if page.primary_menu %}
+      <div class="site-header-nav">
+        {{ page.primary_menu }}
+      </div>
+    {% endif %}
+    {% if search_button %}
+      <a href="{{ search_url ?: '#site-search' }}" class="site-search-button site-search-button--{{ search_button_style|default('plate') }} site-search-button--icon-{{ search_button_icon_size|default('medium') }}{{ search_modal ? ' js-search-modal-trigger' }}"{% if search_button_style == 'icon' %} title="{{ search_label }}"{% endif %}{% if search_modal %} aria-haspopup="dialog" aria-controls="site-search"{% endif %}>
+        <span class="site-search-button__label{{ search_button_style == 'icon' ? ' visually-hidden' }}">{{ search_label }}</span>
+      </a>
+    {% endif %}
+  </div>
+</header>
+
+<div class="site-main-bar" aria-hidden="true"></div>
