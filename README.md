@@ -1,7 +1,8 @@
 # Knowles
 
 Knowles is a warm, old-world blog theme for Drupal 10.3 and 11, built on
-[Pico CSS v2](https://picocss.com). It has two color schemes, dark wood
+[Pico Reloaded](https://github.com/jtarleton/pico-reloaded), the
+maintained drop-in successor of [Pico CSS v2](https://picocss.com). It has two color schemes, dark wood
 and light parchment. Visitors can get the one their device prefers, or the
 site can force one. The palette uses brass, hunter green and oxblood
 accents, with Fraunces for headings and Lora for text. The theme is meant
@@ -185,8 +186,9 @@ choice is not stored; it lasts for the page view.
 
 These load from public CDNs and are not included in this project:
 
-- Pico CSS 2.1.1 (MIT), from jsDelivr, pinned with Subresource Integrity.
-  Knowles uses its *conditional* build, which only styles markup inside
+- Pico Reloaded 3.0.0-alpha.1 (MIT), from jsDelivr, pinned with
+  Subresource Integrity. It renders like Pico CSS 2.1.1, which earlier
+  Knowles releases used. Knowles uses its *conditional* build, which only styles markup inside
   `.pico`, so the admin toolbar and dialogs keep their core styling.
 - Fraunces and Lora (SIL Open Font License 1.1), from Google Fonts, unless
   turned off in the theme settings.

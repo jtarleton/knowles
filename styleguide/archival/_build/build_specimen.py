@@ -211,7 +211,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Lora:ital,wght@0,400..700;1,400..700&display=swap">')
 
 if sys.argv[1] == "local":
-    links = [FONTS, '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.conditional.min.css" integrity="sha384-QfeWAE0GpftbPGpYsRxM9hV8glCwhQEin0VM1Nb3eiisL9ayUJiRyy2Db6kANFsn" crossorigin="anonymous">']
+    links = [FONTS, '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jtarleton/pico-reloaded@v3.0.0-alpha.1/css/pico.conditional.min.css" integrity="sha384-mNIFZ36RJZsKtUzdrNnFOkeSqPbeqrkQi3YCjZCv5c4fIUdUDKxMTWJDgFdAGKrS" crossorigin="anonymous">']
     links += [f'<link rel="stylesheet" href="../../{c}">' for c in KN_CSS]
     links += [f'<link rel="stylesheet" href="../../../scrapbook/{c}">' for c in SB_CSS]
     links += ['<link rel="stylesheet" href="scrapbook-archival.css">', '<link rel="stylesheet" href="knowles-scrapbook.css">']

@@ -20,24 +20,26 @@ fonts:
         type: external
         minified: true
 
-# Pico CSS v2, "conditional" build: element styles only apply inside
-# `.pico`, so the Drupal admin toolbar, contextual links and off-canvas
-# dialogs keep their own styling. page.html.twig adds the `.pico` wrapper.
+# Pico Reloaded, the maintained drop-in successor of Pico CSS v2 (same
+# rules, classes and variables), "conditional" build: element styles only
+# apply inside `.pico`, so the Drupal admin toolbar, contextual links and
+# off-canvas dialogs keep their own styling. page.html.twig adds the `.pico`
+# wrapper.
 pico:
-  remote: https://picocss.com
-  version: 2.1.1
+  remote: https://github.com/jtarleton/pico-reloaded
+  version: 3.0.0-alpha.1
   license:
     name: MIT
-    url: https://github.com/picocss/pico/blob/main/LICENSE.md
+    url: https://github.com/jtarleton/pico-reloaded/blob/v3.0.0-alpha.1/LICENSE.md
     gpl-compatible: true
   css:
     base:
-      'https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.conditional.min.css':
+      'https://cdn.jsdelivr.net/gh/jtarleton/pico-reloaded@v3.0.0-alpha.1/css/pico.conditional.min.css':
         type: external
         minified: true
         weight: -100
         attributes:
-          integrity: 'sha384-QfeWAE0GpftbPGpYsRxM9hV8glCwhQEin0VM1Nb3eiisL9ayUJiRyy2Db6kANFsn'
+          integrity: 'sha384-mNIFZ36RJZsKtUzdrNnFOkeSqPbeqrkQi3YCjZCv5c4fIUdUDKxMTWJDgFdAGKrS'
           crossorigin: anonymous
 
 # The UI kit. Files are split by concern; Drupal's aggregation bundles them.
