@@ -397,13 +397,15 @@
 /* Main content font (the "Main content font" theme setting): sans swaps
    the running text only. Headings, labels, buttons and small caps name
    their faces (--kn-font-display, --kn-font-body) and stay serif, so the
-   page keeps its typographic voice. --pico-font-size is Pico's master
-   scale; the var() inside calc() resolves to the inherited responsive tier
-   (tokens.css), so the steps still apply, about 6% smaller at each. */
+   page keeps its typographic voice. The sans face reads larger, so the
+   running text is set about 6% smaller than the page's responsive size
+   (tokens.css). Headings are sized in rem, so they keep their sizes.
+   Don't write this as `--pico-font-size: calc(var(--pico-font-size) *
+   0.94)`: a custom property that refers to itself is a cycle, which makes
+   it invalid rather than reading the inherited value. */
 .site-main--font-sans {
-  --pico-font-size: calc(var(--pico-font-size) * 0.94);
-
   font-family: var(--kn-font-sans);
+  font-size: 0.94em;
 }
 /* Labels and small caps that inherit their face rather than naming it. */
 .site-main--font-sans :where(.node__meta, .field__label, .card__kicker, .view-header, .search-result__meta, .nav-grid__desc, .kn-terms__label, figcaption, caption, dt, small, .description) {
