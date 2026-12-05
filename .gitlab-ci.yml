@@ -27,3 +27,16 @@ include:
 #   SKIP_ESLINT: '1'
 #   OPT_IN_TEST_NEXT_MAJOR: '1'
 #   _CURL_TEMPLATES_REF: 'main'
+
+################
+# Knowles checks.
+################
+
+# tokens.css writes the parchment tokens twice (data-theme="light" and the
+# "auto" media query); this fails if the two copies drift apart.
+scheme parity:
+  stage: validate
+  image: node:22-alpine
+  needs: []
+  script:
+    - node tests/scheme-parity.mjs
