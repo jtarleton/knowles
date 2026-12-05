@@ -29,8 +29,12 @@
     opacity: 0;
   }
 }
+/* Lock the page behind the dialog. The gutter keeps the scrollbar's room,
+   so with classic scrollbars (Windows, many Linux desktops) the page
+   doesn't shift sideways when the dialog opens. */
 .search-modal-is-open {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 .pico .search-modal__panel {
