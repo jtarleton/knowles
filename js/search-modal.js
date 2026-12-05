@@ -68,11 +68,18 @@
 
         // Pico makes the <dialog> itself the full-viewport backdrop, so a
         // click that lands on the dialog element (not inside the panel)
-        // is a click outside.
+        // is a click outside. The press has to start there too: selecting
+        // text in the search field and letting go past the panel's edge
+        // also fires a click on the dialog, and that shouldn't close it.
+        let pressedOnBackdrop = false;
+        dialog.addEventListener('pointerdown', (event) => {
+          pressedOnBackdrop = event.target === dialog;
+        });
         dialog.addEventListener('click', (event) => {
-          if (event.target === dialog) {
+          if (event.target === dialog && pressedOnBackdrop) {
             dialog.close();
           }
+          pressedOnBackdrop = false;
         });
 
         // Esc first closes an open autocomplete list (jQuery UI handles
