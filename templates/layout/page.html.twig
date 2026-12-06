@@ -30,7 +30,8 @@
 #}
 {#
   Render the sidebar once and print that, rather than rendering the region a
-  second time when printing it (uncacheable blocks would be built twice).
+  second time when printing it (blocks that can't be cached would be built
+  twice).
 #}
 {% set sidebar = page.sidebar|render %}
 {% set has_sidebar = sidebar|striptags|trim is not empty %}

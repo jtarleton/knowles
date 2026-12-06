@@ -139,9 +139,9 @@ body {
 
 /* Keyboard focus: a brass ring offset from the element, like a gilt border.
    --kn-focus darkens to brass ink on parchment, where brass is 2.2:1.
-   Radios and switches keep their own round shape: this rule is unlayered,
-   so it would beat Pico's border-radius and square them off. :where() keeps
-   the specificity at 0,2,0. */
+   Radios and switches keep their own round shape: this rule is in no
+   cascade layer, so it would beat Pico's border-radius and square them off.
+   :where() keeps the specificity at 0,2,0. */
 .pico :focus-visible:where(:not([type="radio"], [role="switch"])) {
   border-radius: 1px;
 }
