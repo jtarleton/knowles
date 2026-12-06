@@ -1,0 +1,26 @@
+/**
+ * @file
+ * The maintenance page (maintenance-page.html.twig): the notice plate in
+ * the middle of the window, under the site name. There is no header, since
+ * the site is closed.
+ */
+
+.kn-maintenance {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.kn-maintenance .kn-plate-stage {
+  min-height: 0;
+  padding-block: 0 clamp(2rem, 6vh, 4rem);
+}
+.pico .kn-maintenance__site {
+  margin: clamp(2rem, 6vh, 4rem) 0 2.25rem;
+  text-align: center;
+  letter-spacing: 0.22em;
+  color: var(--kn-heading);
+  font-family: var(--kn-font-display);
+  font-size: 1.05rem;
+  font-variant-caps: all-small-caps;
+}

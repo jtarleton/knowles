@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Notice plate: see plate.component.yml for the props and slots.
+ */
+#}
+<div class="kn-plate-stage">
+  <section class="kn-plate" aria-labelledby="kn-plate-title">
+    <span class="kn-plate__fleuron" aria-hidden="true">❦</span>
+    {% if eyebrow %}
+      <p class="kn-plate__eyebrow">{{ eyebrow }}</p>
+    {% endif %}
+    {% if numeral %}
+      <p class="kn-plate__numeral" aria-hidden="true">{{ numeral }}</p>
+    {% endif %}
+    <h1 class="kn-plate__title" id="kn-plate-title">{{ heading }}</h1>
+    <span class="kn-plate__rule" aria-hidden="true"></span>
+    <div class="kn-plate__body">{% block body %}{{ body }}{% endblock %}</div>
+    {% if primary_url and primary_label %}
+      <p class="kn-plate__actions">
+        <a href="{{ primary_url }}" role="button">{{ primary_label }}</a>
+      </p>
+    {% endif %}
+    {% if links %}
+      <p class="kn-plate__more">
+        {% for link in links %}
+          {% if not loop.first %}<span class="kn-plate__dot" aria-hidden="true">·</span>{% endif %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      </p>
+    {% endif %}
+    {% if signoff %}
+      <p class="kn-plate__signoff">{{ signoff }}</p>
+    {% endif %}
+    {% if footnote %}
+      <p class="kn-plate__footnote">{% block footnote %}{{ footnote }}{% endblock %}</p>
+    {% endif %}
+  </section>
+</div>

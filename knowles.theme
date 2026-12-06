@@ -44,6 +44,16 @@ function knowles_preprocess_page(array &$variables): void {
 }
 
 /**
+ * Implements hook_preprocess_HOOK() for maintenance-page.html.twig.
+ *
+ * Adds the theme settings' wording and attaches the page's styles and fonts.
+ */
+#[LegacyHook]
+function knowles_preprocess_maintenance_page(array &$variables): void {
+  \Drupal::classResolver(KnowlesHooks::class)->preprocessMaintenancePage($variables);
+}
+
+/**
  * Implements hook_preprocess_HOOK() for block--system-branding-block.html.twig.
  *
  * Adds the logo style and the optional light scheme logo. Both logos are

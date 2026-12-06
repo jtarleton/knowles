@@ -13,6 +13,7 @@ use Drupal\Core\File\Exception\FileException;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StreamWrapper\StreamWrapperManager;
+use Drupal\Core\Url;
 
 /**
  * Implements hook_form_FORM_ID_alter() for system_theme_settings.
@@ -215,6 +216,35 @@ function knowles_form_system_theme_settings_alter(array &$form, FormStateInterfa
     '#type' => 'checkbox',
     '#title' => t('Show the theme credit ("Theme: Knowles, based on Pico")'),
     '#default_value' => (bool) knowles_setting('theme_credit', $theme),
+  ];
+
+  // Maintenance page.
+  $form['knowles_maintenance'] = [
+    '#type' => 'details',
+    '#title' => t('Maintenance page'),
+    '#group' => 'knowles',
+    '#description' => t('The words around the maintenance message, which is set on the <a href=":url">Maintenance mode</a> page.', [':url' => Url::fromRoute('system.site_maintenance_mode')->toString()]),
+  ];
+  $form['knowles_maintenance']['maintenance_eyebrow'] = [
+    '#type' => 'textfield',
+    '#title' => t('Line above the heading'),
+    '#maxlength' => 128,
+    '#default_value' => knowles_setting('maintenance_eyebrow', $theme),
+    '#description' => t('A few words in small capitals. Leave blank to hide.'),
+  ];
+  $form['knowles_maintenance']['maintenance_heading'] = [
+    '#type' => 'textfield',
+    '#title' => t('Heading'),
+    '#maxlength' => 128,
+    '#default_value' => knowles_setting('maintenance_heading', $theme),
+    '#description' => t('Leave blank for "Site under maintenance".'),
+  ];
+  $form['knowles_maintenance']['maintenance_signoff'] = [
+    '#type' => 'textfield',
+    '#title' => t('Closing line'),
+    '#maxlength' => 256,
+    '#default_value' => knowles_setting('maintenance_signoff', $theme),
+    '#description' => t('Shown in italics under the message. Leave blank to hide.'),
   ];
 
   // The form builder appends the core validate and submit handlers after

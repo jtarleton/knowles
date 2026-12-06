@@ -1,0 +1,62 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Notice plate
+status: stable
+group: Knowles
+description: >-
+  A centered bookplate for a short notice: double rule, a fleuron medallion
+  on the top rule, optional large figures, a heading over a gilt rule, the
+  message, a brass button and a line of plain links. The maintenance page
+  uses it; a sub-theme can use it for its 404 page too. Colors come from
+  the Knowles tokens, so it follows the dark, light and auto color schemes.
+props:
+  type: object
+  required:
+    - heading
+  properties:
+    eyebrow:
+      type: string
+      title: Eyebrow
+      description: A short line in small capitals above the heading.
+      examples: ['Not found']
+    numeral:
+      type: string
+      title: Numeral
+      description: Optional large figures between rules, e.g. 404.
+      examples: ['404']
+    heading:
+      type: string
+      title: Heading
+      description: The heading, printed as the page's h1.
+      examples: ['Site under maintenance']
+    primary_label:
+      type: string
+      title: Button label
+      examples: ['Return to the home page']
+    primary_url:
+      type: string
+      format: iri-reference
+      title: Button URL
+      examples: ['/']
+    links:
+      type: array
+      title: Links
+      description: A line of plain links under the button.
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+          url:
+            type: string
+            format: iri-reference
+    signoff:
+      type: string
+      title: Sign-off
+      description: An optional closing line in italics.
+slots:
+  body:
+    title: Body
+    description: The message, as text or paragraphs.
+  footnote:
+    title: Footnote
+    description: Optional small print under a hairline.

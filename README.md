@@ -92,7 +92,13 @@ site name/slogan toggles, the theme adds:
 **Footer**
 - **Copyright text**: `@year` and `@site_name` are replaced with the current
   year and the site name. Basic HTML is allowed. Leave blank to hide.
-- **Theme credit**: show or hide "Theme: Knowles, based on Pico".
+- **Theme credit**: show or hide "Theme: Knowles, based on Pico". The theme
+  name links to the Knowles project page.
+
+**Maintenance page**
+- **Line above the heading**, **Heading** and **Closing line**: the words
+  around core's maintenance message, on a centered plate under the site
+  name. A blank heading shows core's "Site under maintenance".
 
 The text settings can be translated with the Configuration Translation
 module.
@@ -130,6 +136,14 @@ in content or templates include:
 - Surfaces: add `data-theme="light"` or `.surface-parchment` to any element
   to make it a parchment surface on the dark scheme (and vice versa with
   `data-theme="dark"`).
+
+Single directory components (SDC):
+
+- `knowles:plate`: a centered notice plate with an optional line above the
+  heading, large figures (such as 404), a heading, a message slot, a button,
+  a line of links, a closing line and a footnote slot. The maintenance page
+  uses it. In a template: `{% include 'knowles:plate' with { heading: 'Not
+  found'|t, body: content } only %}`.
 
 All colors are CSS custom properties prefixed `--kn-` (see
 `css/base/tokens.css`). A sub-theme can override them on `:root`.

@@ -1,0 +1,192 @@
+/**
+ * @file
+ * The notice plate component (plate.twig): a bookplate centered on the
+ * page, for short notices such as the maintenance page. Double rule, a
+ * fleuron set into the top rule, large figures, a gilt rule under the
+ * heading. Colors come from the Knowles tokens, so the dark and light
+ * schemes (and "auto") follow without overrides.
+ */
+
+.kn-plate-stage {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(2.75rem, 5vh, 3.5rem) clamp(2rem, 6vh, 4rem);
+}
+
+.pico .kn-plate {
+  position: relative;
+  width: min(100%, 35rem);
+  padding: clamp(2.5rem, 6vw, 3.5rem) clamp(1.5rem, 6vw, 3.5rem) clamp(2rem, 5vw, 2.75rem);
+  text-align: center;
+  text-wrap: pretty;
+  border: 1px solid var(--kn-rule-strong);
+  border-radius: var(--kn-radius);
+  /* The inner rule of the double frame. */
+  outline: 1px solid var(--kn-rule);
+  outline-offset: -9px;
+  background: var(--kn-surface-raised);
+  box-shadow: var(--kn-shadow-lg);
+}
+
+/* The fleuron is a small medallion set on the top rule, ringed twice like
+   the frame. */
+.kn-plate__fleuron {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding-bottom: 0.1rem;
+  transform: translate(-50%, -50%);
+  color: var(--kn-accent-text);
+  border: 1px solid var(--kn-rule-strong);
+  border-radius: 50%;
+  background: var(--kn-surface-raised);
+  box-shadow:
+    inset 0 0 0 3px var(--kn-surface-raised),
+    inset 0 0 0 4px var(--kn-rule);
+  font-family: var(--kn-font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.pico .kn-plate__eyebrow {
+  margin: 0 0 0.6rem;
+  letter-spacing: var(--kn-caps-lift);
+  color: var(--kn-accent-text);
+  font-family: var(--kn-font-body);
+  font-size: 0.95rem;
+  font-variant-caps: all-small-caps;
+}
+
+/* 404 in light, wide display figures between two hairlines. */
+.pico .kn-plate__numeral {
+  display: flex;
+  align-items: center;
+  max-width: 17rem;
+  margin: 0 auto 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--kn-accent-text);
+  font-family: var(--kn-font-display);
+  font-size: clamp(3.25rem, 10vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1;
+  gap: 1rem;
+  font-variation-settings:
+    "opsz" 144,
+    var(--kn-fraunces-display);
+  font-variant-numeric: lining-nums;
+}
+.kn-plate__numeral::before,
+.kn-plate__numeral::after {
+  flex: 1;
+  height: 1px;
+  content: "";
+  background: var(--kn-rule-strong);
+}
+
+.pico .kn-plate__title {
+  margin: 0;
+  text-wrap: balance;
+  color: var(--kn-heading);
+  font-family: var(--kn-font-display);
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.2;
+  font-variation-settings: var(--kn-fraunces-display);
+}
+
+/* A gilt rule both ways from a lozenge: Knowles' page-title rule, mirrored. */
+.kn-plate__rule {
+  display: flex;
+  justify-content: center;
+  height: 9px;
+  margin: 1.1rem auto 1.3rem;
+}
+.kn-plate__rule::before,
+.kn-plate__rule::after {
+  width: 5.5rem;
+  height: 9px;
+  content: "";
+  background: var(--kn-accent);
+  -webkit-mask: var(--kn-gilt-rule) left center / 100% 100% no-repeat;
+  mask: var(--kn-gilt-rule) left center / 100% 100% no-repeat;
+}
+.kn-plate__rule::before {
+  transform: scaleX(-1);
+}
+.kn-plate__rule::after {
+  margin-left: -9px;
+}
+
+.pico .kn-plate__body {
+  max-width: 28rem;
+  margin-inline: auto;
+  color: var(--kn-text);
+  font-family: var(--kn-font-body);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+.pico .kn-plate__body p {
+  max-width: 28rem;
+  margin: 0 auto 0.8rem;
+}
+.pico .kn-plate__body p:last-child {
+  margin-bottom: 0;
+}
+
+.pico .kn-plate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 1.6rem 0 0;
+}
+.pico .kn-plate__actions [role="button"] {
+  margin: 0;
+}
+
+.pico .kn-plate__more {
+  margin: 0.9rem 0 0;
+  color: var(--kn-text-muted);
+  font-family: var(--kn-font-body);
+  font-size: 0.95rem;
+}
+.pico .kn-plate__more a {
+  color: var(--kn-accent-text);
+  text-underline-offset: 0.2em;
+}
+.kn-plate__dot {
+  margin-inline: 0.6em;
+  color: var(--kn-accent-text);
+}
+
+.pico .kn-plate__signoff {
+  margin: 1.4rem 0 0;
+  color: var(--kn-text-muted);
+  font-family: var(--kn-font-display);
+  font-style: italic;
+  font-variation-settings: var(--kn-fraunces-text);
+}
+
+.pico .kn-plate__footnote {
+  max-width: 26rem;
+  margin: 1.5rem auto 0;
+  padding-top: 1rem;
+  color: var(--kn-text-muted);
+  border-top: 1px solid var(--kn-rule-faint);
+  font-family: var(--kn-font-body);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+.pico .kn-plate__footnote a {
+  color: var(--kn-accent-text);
+}
+
+@media (max-width: 30rem) {
+  .pico .kn-plate__actions [role="button"] {
+    flex: 1 1 100%;
+  }
+}

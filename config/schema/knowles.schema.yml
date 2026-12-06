@@ -77,3 +77,12 @@ knowles.settings:
     theme_credit:
       type: boolean
       label: 'Show the theme credit in the footer'
+    maintenance_eyebrow:
+      type: label
+      label: 'Maintenance page: line above the heading'
+    maintenance_heading:
+      type: label
+      label: 'Maintenance page: heading'
+    maintenance_signoff:
+      type: label
+      label: 'Maintenance page: closing line'

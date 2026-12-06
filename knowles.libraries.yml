@@ -61,6 +61,17 @@ global:
   dependencies:
     - knowles/pico
 
+# The maintenance page's layout around the notice plate component.
+# Attached by knowles_preprocess_maintenance_page(). It depends on global so
+# it loads after layout.css and its .page rules.
+maintenance:
+  version: VERSION
+  css:
+    theme:
+      css/layout/maintenance.css: {}
+  dependencies:
+    - knowles/global
+
 # Search modal: the header search button (or any link with the class
 # `js-search-modal-trigger`) opens a <dialog> holding whatever is placed in
 # the "Search modal" region. Attached from page.html.twig only when the

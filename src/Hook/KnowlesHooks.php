@@ -140,6 +140,25 @@ class KnowlesHooks {
   }
 
   /**
+   * Implements hook_preprocess_HOOK() for maintenance-page.html.twig.
+   *
+   * The wording around core's maintenance message comes from the theme
+   * settings. The page is a bare page, so hook_page_attachments_alter()
+   * never runs for it: attach the web fonts here too.
+   */
+  #[Hook('preprocess_maintenance_page')]
+  public function preprocessMaintenancePage(array &$variables): void {
+    $variables['#cache']['tags'] = [...$variables['#cache']['tags'] ?? [], ...knowles_settings_cache_tags()];
+    $variables['maintenance_eyebrow'] = trim((string) knowles_setting('maintenance_eyebrow'));
+    $variables['maintenance_heading'] = trim((string) knowles_setting('maintenance_heading')) ?: ($variables['title'] ?? $this->t('Site under maintenance'));
+    $variables['maintenance_signoff'] = trim((string) knowles_setting('maintenance_signoff'));
+    $variables['#attached']['library'][] = 'knowles/maintenance';
+    if (knowles_setting('web_fonts')) {
+      $variables['#attached']['library'][] = 'knowles/fonts';
+    }
+  }
+
+  /**
    * Implements hook_preprocess_HOOK() for block--system-branding-block.html.twig.
    *
    * Adds the logo style and the optional light scheme logo. Both logos are

@@ -44,6 +44,7 @@ class KnowlesThemeTest extends BrowserTestBase {
     $session->elementsCount('css', 'meta[name="theme-color"]', 2);
     $session->elementExists('css', 'header.site-header');
     $session->elementExists('css', 'footer.site-footer');
+    $session->elementExists('css', 'footer .site-footer__theme-name a[href="https://www.drupal.org/project/knowles"]');
 
     // A block in the sidebar turns on the sidebar layout and is printed.
     $this->drupalPlaceBlock('user_login_block', ['region' => 'sidebar']);
@@ -61,6 +62,36 @@ class KnowlesThemeTest extends BrowserTestBase {
     $this->drupalGet('user/login');
     $session->elementExists('css', 'html[data-theme="dark"]');
     $session->elementsCount('css', 'meta[name="theme-color"]', 1);
+  }
+
+  /**
+   * Tests the maintenance page and its theme settings.
+   */
+  public function testMaintenancePage(): void {
+    \Drupal::state()->set('system.maintenance_mode', TRUE);
+    $session = $this->assertSession();
+
+    // With no settings, the plate carries core's title and message. (The
+    // testing profile's front page is the login form, which stays open
+    // during maintenance.)
+    $this->drupalGet('user/register');
+    $session->statusCodeEquals(503);
+    $session->elementExists('css', '.page.pico.kn-maintenance .kn-plate');
+    $session->elementTextEquals('css', 'h1.kn-plate__title', 'Site under maintenance');
+    $session->elementTextContains('css', '.kn-plate__body', 'is currently under maintenance');
+    $session->elementNotExists('css', '.kn-plate__eyebrow');
+    $session->elementNotExists('css', '.kn-plate__signoff');
+
+    $this->config('knowles.settings')
+      ->set('maintenance_eyebrow', 'Closed for alterations')
+      ->set('maintenance_heading', 'Back shortly')
+      ->set('maintenance_signoff', 'Back in a few minutes.')
+      ->save();
+    $this->drupalGet('user/register');
+    $session->statusCodeEquals(503);
+    $session->elementTextEquals('css', '.kn-plate__eyebrow', 'Closed for alterations');
+    $session->elementTextEquals('css', 'h1.kn-plate__title', 'Back shortly');
+    $session->elementTextEquals('css', '.kn-plate__signoff', 'Back in a few minutes.');
   }
 
 }

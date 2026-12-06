@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Theme override for the maintenance page: the notice plate (the
+ * knowles:plate component) under the site name. No header or menus, since
+ * the site is closed.
+ *
+ * The message is core's (Configuration > Development > Maintenance mode).
+ * The small line above the heading, the heading and the closing line are
+ * theme settings; an empty heading falls back to core's page title.
+ *
+ * Extra variables (knowles_preprocess_maintenance_page()):
+ * - maintenance_eyebrow: The line above the heading, or ''.
+ * - maintenance_heading: The heading.
+ * - maintenance_signoff: The closing line, or ''.
+ *
+ * @see template_preprocess_maintenance_page()
+ */
+#}
+<div class="page pico kn-maintenance">
+  <main id="main-content" tabindex="-1" class="container">
+    {% if site_name %}
+      <p class="kn-maintenance__site">{{ site_name }}</p>
+    {% endif %}
+    {{ page.highlighted }}
+    {% include 'knowles:plate' with {
+      eyebrow: maintenance_eyebrow,
+      heading: maintenance_heading,
+      body: page.content,
+      signoff: maintenance_signoff,
+    } only %}
+  </main>
+</div>
