@@ -28,7 +28,12 @@
  * sub-theme's page template can reuse them without copying the markup.
  */
 #}
-{% set has_sidebar = page.sidebar|render|striptags|trim is not empty %}
+{#
+  Render the sidebar once and print that, rather than rendering the region a
+  second time when printing it (uncacheable blocks would be built twice).
+#}
+{% set sidebar = page.sidebar|render %}
+{% set has_sidebar = sidebar|striptags|trim is not empty %}
 {%
   set main_classes = [
     'container',
@@ -56,7 +61,7 @@
     </div>
     {% if has_sidebar %}
       <aside class="site-main__sidebar" role="complementary">
-        {{ page.sidebar }}
+        {{ sidebar }}
       </aside>
     {% endif %}
   </main>

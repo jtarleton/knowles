@@ -27,6 +27,11 @@ class KnowlesThemeTest extends BrowserTestBase {
   protected $defaultTheme = 'knowles';
 
   /**
+   * {@inheritdoc}
+   */
+  protected static $modules = ['block'];
+
+  /**
    * Tests a front-end page and the theme settings form.
    */
   public function testPages(): void {
@@ -39,6 +44,11 @@ class KnowlesThemeTest extends BrowserTestBase {
     $session->elementsCount('css', 'meta[name="theme-color"]', 2);
     $session->elementExists('css', 'header.site-header');
     $session->elementExists('css', 'footer.site-footer');
+
+    // A block in the sidebar turns on the sidebar layout and is printed.
+    $this->drupalPlaceBlock('user_login_block', ['region' => 'sidebar']);
+    $this->drupalGet('user/password');
+    $session->elementExists('css', 'main.site-main--with-sidebar aside.site-main__sidebar form#user-login-form');
 
     $this->drupalLogin($this->drupalCreateUser(['administer themes']));
     $this->drupalGet('admin/appearance/settings/knowles');
