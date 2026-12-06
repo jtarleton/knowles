@@ -20,7 +20,7 @@ use Drupal\Core\Extension\ThemeSettingsProvider;
  */
 #[LegacyHook]
 function knowles_page_attachments_alter(array &$attachments): void {
-  \Drupal::service(KnowlesHooks::class)->pageAttachmentsAlter($attachments);
+  \Drupal::classResolver(KnowlesHooks::class)->pageAttachmentsAlter($attachments);
 }
 
 /**
@@ -32,7 +32,7 @@ function knowles_page_attachments_alter(array &$attachments): void {
  */
 #[LegacyHook]
 function knowles_preprocess_html(array &$variables): void {
-  \Drupal::service(KnowlesHooks::class)->preprocessHtml($variables);
+  \Drupal::classResolver(KnowlesHooks::class)->preprocessHtml($variables);
 }
 
 /**
@@ -40,7 +40,7 @@ function knowles_preprocess_html(array &$variables): void {
  */
 #[LegacyHook]
 function knowles_preprocess_page(array &$variables): void {
-  \Drupal::service(KnowlesHooks::class)->preprocessPage($variables);
+  \Drupal::classResolver(KnowlesHooks::class)->preprocessPage($variables);
 }
 
 /**
@@ -52,7 +52,7 @@ function knowles_preprocess_page(array &$variables): void {
  */
 #[LegacyHook]
 function knowles_preprocess_block__system_branding_block(array &$variables): void {
-  \Drupal::service(KnowlesHooks::class)->preprocessBlockSystemBrandingBlock($variables);
+  \Drupal::classResolver(KnowlesHooks::class)->preprocessBlockSystemBrandingBlock($variables);
 }
 
 /**
@@ -63,7 +63,7 @@ function knowles_preprocess_block__system_branding_block(array &$variables): voi
  */
 #[LegacyHook]
 function knowles_preprocess_html_mail(array &$variables): void {
-  \Drupal::service(KnowlesHooks::class)->preprocessHtmlMail($variables);
+  \Drupal::classResolver(KnowlesHooks::class)->preprocessHtmlMail($variables);
 }
 
 /**
