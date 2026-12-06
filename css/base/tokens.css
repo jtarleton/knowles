@@ -1,6 +1,7 @@
 /**
  * @file
- * Design tokens + Pico CSS v2 variable overrides.
+ * Design tokens + Pico variable overrides (Pico Reloaded, which keeps
+ * Pico CSS v2's variable names).
  *
  * How this file is organized:
  *   1. Palette   – raw colors from the brief (never used directly by components).

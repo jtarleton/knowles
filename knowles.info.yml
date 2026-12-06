@@ -1,6 +1,6 @@
 name: Knowles
 type: theme
-description: "A warm, old-world blog theme built on Pico CSS v2: dark wood and parchment color schemes (or follow the visitor's OS), brass accents, and Fraunces and Lora type. Colors, fonts, logo, search and footer are all theme settings."
+description: "A warm, old-world blog theme built on Pico Reloaded (the maintained successor of Pico CSS v2): dark wood and parchment color schemes (or follow the visitor's OS), brass accents, and Fraunces and Lora type. Colors, fonts, logo, search and footer are all theme settings."
 core_version_requirement: ^10.3 || ^11
 base theme: stable9
 

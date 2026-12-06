@@ -1,6 +1,6 @@
 {
     "name": "drupal/knowles",
-    "description": "A warm, old-world blog theme on Pico CSS v2, with dark and light color schemes and configurable colors, fonts, logo, search and footer.",
+    "description": "A warm, old-world blog theme on Pico Reloaded (the maintained successor of Pico CSS v2), with dark and light color schemes and configurable colors, fonts, logo, search and footer.",
     "type": "drupal-theme",
     "license": "GPL-2.0-or-later",
     "keywords": [
