@@ -138,9 +138,14 @@ body {
 }
 
 /* Keyboard focus: a brass ring offset from the element, like a gilt border.
-   --kn-focus darkens to brass ink on parchment, where brass is 2.2:1. */
-.pico :focus-visible {
+   --kn-focus darkens to brass ink on parchment, where brass is 2.2:1.
+   Radios and switches keep their own round shape: this rule is unlayered,
+   so it would beat Pico's border-radius and square them off. :where() keeps
+   the specificity at 0,2,0. */
+.pico :focus-visible:where(:not([type="radio"], [role="switch"])) {
   border-radius: 1px;
+}
+.pico :focus-visible {
   outline: 2px solid var(--kn-focus);
   outline-offset: 3px;
 }
@@ -237,12 +242,27 @@ body {
   font-weight: 600;
 }
 
+/* Forced colors (Windows High Contrast) drops box-shadow, and the nav
+   links, tabs, form fields and buttons draw their focus rings as shadows.
+   Give every focused control a real outline there. !important because those
+   rules are more specific; this only applies in forced colors mode. */
+@media (forced-colors: active) {
+  .pico :focus-visible,
+  .pico :is(input, select, textarea):focus {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    /* Otherwise an endless animation (Pico's aria-busy spinner) restarts
+       every 0.01ms and flickers instead of stopping. */
+    animation-iteration-count: 1 !important;
   }
 }
 

@@ -255,6 +255,14 @@
 
   box-shadow: var(--kn-inset);
 }
+/* The rule above is as specific as the shared focus ring and comes later,
+   so its inset shadow replaced the ring: put the ring back. */
+.pico [type="checkbox"][role="switch"]:focus-visible {
+  box-shadow:
+    var(--kn-inset),
+    0 0 0 2px var(--kn-bg),
+    0 0 0 4px var(--kn-focus);
+}
 .pico [type="checkbox"][role="switch"]::before {
   background: var(--kn-brass-boss);
 }
