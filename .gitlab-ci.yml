@@ -28,6 +28,13 @@ include:
 #   OPT_IN_TEST_NEXT_MAJOR: '1'
 #   _CURL_TEMPLATES_REF: 'main'
 
+# Knowles supports ^10.3 || ^11, and a hooks change once broke every page on
+# 10.x without failing CI, which only tested the current core. Run the tests
+# on the previous major and minor too.
+variables:
+  OPT_IN_TEST_PREVIOUS_MAJOR: '1'
+  OPT_IN_TEST_PREVIOUS_MINOR: '1'
+
 ################
 # Knowles checks.
 ################
